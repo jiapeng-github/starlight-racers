@@ -1,0 +1,137 @@
+{
+  "authoring": "Original deterministic composition and synthesis; no external samples. ElevenLabs attempt returned 429; no generated asset obtained.",
+  "sample_rate": 44100,
+  "music_bpm": {
+    "garage": 100,
+    "cloud": 128,
+    "aurora": 120
+  },
+  "assets": [
+    {
+      "file": "art/audio/source/garage.wav",
+      "seconds": 57.6,
+      "channels": 2,
+      "peak_dbfs": -3.74,
+      "rms_dbfs": -19.32,
+      "seam_delta": 0.0,
+      "sha256": "4e06f4f848a6bef90796ce0a98286b248a3c98477f6b1ae3a5c72c47e7f469e0"
+    },
+    {
+      "file": "art/audio/source/cloud.wav",
+      "seconds": 60.0,
+      "channels": 2,
+      "peak_dbfs": -3.74,
+      "rms_dbfs": -17.46,
+      "seam_delta": 0.0,
+      "sha256": "db1617787b2d962a033fb0f86aea2adabf6e4d9d2df4f228254d4ba6379bb02a"
+    },
+    {
+      "file": "art/audio/source/aurora.wav",
+      "seconds": 64.0,
+      "channels": 2,
+      "peak_dbfs": -3.74,
+      "rms_dbfs": -17.32,
+      "seam_delta": 0.0,
+      "sha256": "465a797a554292a81271265a095bfd2556c50612be044066dfeba07111d54f35"
+    },
+    {
+      "file": "assets/audio/events/click.wav",
+      "seconds": 0.1,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -10.65,
+      "seam_delta": null,
+      "sha256": "a20468bad5027aac76216e4e4ebbc672f397235318d3f05ccb22ad26ebf3c2f5"
+    },
+    {
+      "file": "assets/audio/events/countdown.wav",
+      "seconds": 0.16,
+      "channels": 1,
+      "peak_dbfs": -5.21,
+      "rms_dbfs": -10.58,
+      "seam_delta": null,
+      "sha256": "886726a061df169516362aeb1be6125fd1cb4f5aa13893d4cb9587e304c9a709"
+    },
+    {
+      "file": "assets/audio/events/go.wav",
+      "seconds": 0.52,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -15.47,
+      "seam_delta": null,
+      "sha256": "bf7323b411e09ca6e38294a9740f33c183e1cd692802696a474b7ee681eb2eb2"
+    },
+    {
+      "file": "assets/audio/events/lap.wav",
+      "seconds": 0.97,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -17.6,
+      "seam_delta": null,
+      "sha256": "7c549257849bd98c7111c99cca7cd9149567761cc194faedef881b9eb33269b1"
+    },
+    {
+      "file": "assets/audio/events/finish.wav",
+      "seconds": 2.33,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -18.49,
+      "seam_delta": null,
+      "sha256": "f72886a6ecf3e0552a2cf301a91003463d8e3b8707dde09837d68cf4ad9989fa"
+    },
+    {
+      "file": "assets/audio/events/record.wav",
+      "seconds": 2.32,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -18.79,
+      "seam_delta": null,
+      "sha256": "07ecccbded9dbb6755d091a6105d3eb20624f52c93e8c54d03e6e40839b5770b"
+    },
+    {
+      "file": "assets/audio/events/rescue.wav",
+      "seconds": 0.7,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -16.16,
+      "seam_delta": null,
+      "sha256": "f92a1f193942ad46a483673b0b145a1a92d2ef8521db54d8e3e32ab8f24ad3fd"
+    },
+    {
+      "file": "assets/audio/events/nitro_ready.wav",
+      "seconds": 0.39,
+      "channels": 1,
+      "peak_dbfs": -5.19,
+      "rms_dbfs": -14.4,
+      "seam_delta": null,
+      "sha256": "1febde5183cf594c8f70e112760913fbe297005006c3f7782d9f13d24abfd650"
+    },
+    {
+      "file": "assets/audio/events/nitro_start.wav",
+      "seconds": 0.42,
+      "channels": 1,
+      "peak_dbfs": -4.15,
+      "rms_dbfs": -13.58,
+      "seam_delta": null,
+      "sha256": "aaccb2ed221e6d92e7c96e141214a2727c2a209250f2b6190d893737fdf7edef"
+    },
+    {
+      "file": "assets/audio/events/nitro_loop.wav",
+      "seconds": 1.0,
+      "channels": 1,
+      "peak_dbfs": -8.4,
+      "rms_dbfs": -13.74,
+      "seam_delta": 0.0,
+      "sha256": "d4307b604bfc3c40947154bf2df03a0f1ef8005d69f8302f223b59d8c2f55b4d"
+    },
+    {
+      "file": "assets/audio/events/bump.wav",
+      "seconds": 0.24,
+      "channels": 1,
+      "peak_dbfs": -4.4,
+      "rms_dbfs": -18.63,
+      "seam_delta": null,
+      "sha256": "9f546fe4f1dceeff148d882912008a1c50607b1e7e37ea0887b2cadde07671df"
+    }
+  ]
+}

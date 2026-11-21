@@ -1,0 +1,57 @@
+{
+  "asset": "observatory",
+  "blender": "4.5.14 LTS",
+  "source": "Original deterministic geometry and procedural textures; no third-party assets",
+  "game_axes": "-Z forward, +Y up, metres",
+  "meshes": [
+    {
+      "name": "mat_cloud_limestone",
+      "triangles": 1804,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_brass",
+      "triangles": 10690,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_ivory",
+      "triangles": 12168,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_oxidized_copper",
+      "triangles": 440,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_window_recess",
+      "triangles": 6204,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_dome_glass",
+      "triangles": 7552,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_foliage",
+      "triangles": 6912,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_cloud_petals",
+      "triangles": 4800,
+      "uv_layers": 1,
+      "materials": 1
+    }
+  ],
+  "triangles": 50570
+}

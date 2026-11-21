@@ -1,0 +1,21 @@
+{
+  "asset": "bridge_arch",
+  "blender": "4.5.14 LTS",
+  "source": "Original deterministic geometry and procedural textures; no third-party assets",
+  "game_axes": "-Z forward, +Y up, metres",
+  "meshes": [
+    {
+      "name": "mat_bridge_ivory",
+      "triangles": 636,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "mat_bridge_ochre",
+      "triangles": 1144,
+      "uv_layers": 1,
+      "materials": 1
+    }
+  ],
+  "triangles": 1780
+}

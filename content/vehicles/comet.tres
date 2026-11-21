@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://src/content/vehicle_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "comet"
+display_name = "蓝色彗星"
+body_color = Color(0.07, 0.49, 0.84, 1)
+accent_color = Color(1, 0.64, 0.21, 1)
+max_speed = 26.6666666667
+acceleration = 13.0
+steering_rate = 1.55
+graze_speed_loss = 0.22
+boost_duration = 2.6
+boost_cooldown = 6.0
+driving_description = "直道快，氮气长，抓住时机向前冲"
+
+visual_scene_path = "res://scenes/vehicles/comet.tscn"
+content_revision = 5
+collision_size = Vector3(2.2, 0.8, 3.3)
+camera_distance = 7.0
+camera_focus_height = 0.8

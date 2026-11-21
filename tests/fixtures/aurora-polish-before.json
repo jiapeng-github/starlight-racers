@@ -1,0 +1,10 @@
+{
+  "scope": "Gameplay input/config snapshot before Aurora visual refinement; verifies this art-only task preserves these existing inputs. Not a replacement for functional driving checks.",
+  "sha256": {
+    "content/maps/aurora_run.tres": "4e664c4d20985bca7d8a11a91c3c3fa1454323957d1de0fa72339b18bc51370b",
+    "content/vehicles/comet.tres": "13d3544f3c4fc64373e220d7c4de52f1f45b8f4aca306786e3e4a2ecac926c57",
+    "content/vehicles/rover.tres": "df72cff7958ad8c4b93357afa0b2c3062bed984d8a259765af5385df506d0c6a",
+    "src/vehicle/chase_camera.gd": "2d5f1476461641db8924ebcea2aab0e788e047e94fe62b6778072e8a41165ae7",
+    "src/vehicle/arcade_vehicle.gd": "92712a497cdf3989507e82753c8e6c904947cf220045e99bc9eba8152f08b9a4"
+  }
+}

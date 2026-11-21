@@ -1,0 +1,103 @@
+{
+  "revision": 2,
+  "original": true,
+  "axes": "GLB Y up / Blender Z up",
+  "material": "AuroraMountainAtlas",
+  "revision_notes": "Continuous smoothly shaded rock ridges replace 8\u201310 m planar faults; physically displaced wind-packed snow blankets and rolled edges replace texture-only snow.",
+  "budgets": {
+    "triangles_per_asset": 32000,
+    "bytes_per_asset": 2097152,
+    "surfaces_per_asset": 1,
+    "textures": 1
+  },
+  "texture": "textures/mountain-albedo.png",
+  "atlas_size": [
+    2048,
+    2048
+  ],
+  "opaque": true,
+  "collision": "none",
+  "assets": [
+    {
+      "id": "mountain_massif_0",
+      "display_name": "Crown Ridge",
+      "triangles": 31950,
+      "surfaces": 1,
+      "material": "AuroraMountainAtlas",
+      "size": [
+        246,
+        145.99,
+        196
+      ],
+      "bounds_min": [
+        -123.0,
+        -10,
+        -98.0
+      ],
+      "bounds_max": [
+        123.0,
+        135.99,
+        98.0
+      ],
+      "bytes": 1590936,
+      "collision": "none",
+      "smooth_normals": true,
+      "snow_geometry": "continuous rolled lip and variable lee-pocket thickness",
+      "placement": "Put root 8\u201322m below local terrain; yaw freely; use 0.75\u20131.6 scale for layered vistas."
+    },
+    {
+      "id": "mountain_massif_1",
+      "display_name": "Sleeping Glacier",
+      "triangles": 31950,
+      "surfaces": 1,
+      "material": "AuroraMountainAtlas",
+      "size": [
+        260,
+        120.86,
+        180
+      ],
+      "bounds_min": [
+        -130.0,
+        -10,
+        -90.0
+      ],
+      "bounds_max": [
+        130.0,
+        110.86,
+        90.0
+      ],
+      "bytes": 1590940,
+      "collision": "none",
+      "smooth_normals": true,
+      "snow_geometry": "continuous rolled lip and variable lee-pocket thickness",
+      "placement": "Put root 8\u201322m below local terrain; yaw freely; use 0.75\u20131.6 scale for layered vistas."
+    },
+    {
+      "id": "mountain_massif_2",
+      "display_name": "Twin Lantern Peaks",
+      "triangles": 31950,
+      "surfaces": 1,
+      "material": "AuroraMountainAtlas",
+      "size": [
+        226,
+        135.82,
+        218
+      ],
+      "bounds_min": [
+        -113.0,
+        -10,
+        -109.0
+      ],
+      "bounds_max": [
+        113.0,
+        125.82,
+        109.0
+      ],
+      "bytes": 1590944,
+      "collision": "none",
+      "smooth_normals": true,
+      "snow_geometry": "continuous rolled lip and variable lee-pocket thickness",
+      "placement": "Put root 8\u201322m below local terrain; yaw freely; use 0.75\u20131.6 scale for layered vistas."
+    }
+  ]
+}

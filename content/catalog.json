@@ -1,0 +1,5 @@
+{
+  "maps": ["res://content/maps/cloud_carnival.tres", "res://content/maps/aurora_run.tres"],
+  "vehicles": ["res://content/vehicles/comet.tres", "res://content/vehicles/rover.tres"]
+}
+

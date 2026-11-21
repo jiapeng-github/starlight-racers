@@ -1,0 +1,314 @@
+{
+  "source": "Original procedural Blender geometry and atlas, no third-party assets",
+  "axes": "Godot +Y up, -Z forward",
+  "runtime_material": "Shared kit-albedo.png / kit-orm.png applied by CloudScenery",
+  "revision": 2,
+  "assets": [
+    {
+      "id": "cloud_0",
+      "triangles": 4652,
+      "surfaces": 1,
+      "bytes": 122364,
+      "vertex_ao": true,
+      "bounds_min": [
+        -16.394262313842773,
+        -4.484670639038086,
+        -10.420173645019531
+      ],
+      "bounds_max": [
+        15.959362030029297,
+        12.942468643188477,
+        11.41384506225586
+      ]
+    },
+    {
+      "id": "cloud_1",
+      "triangles": 4652,
+      "surfaces": 1,
+      "bytes": 122372,
+      "vertex_ao": true,
+      "bounds_min": [
+        -17.502342224121094,
+        -3.824481964111328,
+        -10.416070938110352
+      ],
+      "bounds_max": [
+        16.857755661010742,
+        6.702027320861816,
+        11.409110069274902
+      ]
+    },
+    {
+      "id": "cloud_2",
+      "triangles": 4652,
+      "surfaces": 1,
+      "bytes": 122372,
+      "vertex_ao": true,
+      "bounds_min": [
+        -16.394262313842773,
+        -4.484671115875244,
+        -10.429542541503906
+      ],
+      "bounds_max": [
+        15.959362983703613,
+        15.461579322814941,
+        11.41384506225586
+      ]
+    },
+    {
+      "id": "garden_island",
+      "triangles": 9868,
+      "surfaces": 1,
+      "bytes": 421240,
+      "vertex_ao": true,
+      "bounds_min": [
+        -17.04447364807129,
+        -23.81955337524414,
+        -16.197999954223633
+      ],
+      "bounds_max": [
+        17.6914119720459,
+        0.5936591029167175,
+        15.287052154541016
+      ]
+    },
+    {
+      "id": "tree_sage",
+      "triangles": 6988,
+      "surfaces": 1,
+      "bytes": 187152,
+      "vertex_ao": true,
+      "bounds_min": [
+        -1.9618842601776123,
+        -0.036872148513793945,
+        -1.968652606010437
+      ],
+      "bounds_max": [
+        2.4288008213043213,
+        7.062282562255859,
+        2.058032274246216
+      ]
+    },
+    {
+      "id": "tree_blossom",
+      "triangles": 9148,
+      "surfaces": 1,
+      "bytes": 249920,
+      "vertex_ao": true,
+      "bounds_min": [
+        -1.9633127450942993,
+        -0.036872148513793945,
+        -2.050668478012085
+      ],
+      "bounds_max": [
+        2.4288008213043213,
+        7.062282562255859,
+        2.0692484378814697
+      ]
+    },
+    {
+      "id": "shrub_green",
+      "triangles": 2912,
+      "surfaces": 1,
+      "bytes": 79896,
+      "vertex_ao": true,
+      "bounds_min": [
+        -1.1604740619659424,
+        -0.0006484783953055739,
+        -1.1235579252243042
+      ],
+      "bounds_max": [
+        1.1312358379364014,
+        1.2695602178573608,
+        1.0689167976379395
+      ]
+    },
+    {
+      "id": "shrub_flower",
+      "triangles": 5512,
+      "surfaces": 1,
+      "bytes": 156860,
+      "vertex_ao": true,
+      "bounds_min": [
+        -1.1604740619659424,
+        -0.0006484783953055739,
+        -1.1235579252243042
+      ],
+      "bounds_max": [
+        1.1312358379364014,
+        1.753583312034607,
+        1.0689167976379395
+      ]
+    },
+    {
+      "id": "tree_cypress",
+      "triangles": 5468,
+      "surfaces": 1,
+      "bytes": 153292,
+      "vertex_ao": true,
+      "bounds_min": [
+        -0.9235703945159912,
+        0.0,
+        -0.830219030380249
+      ],
+      "bounds_max": [
+        0.9239246845245361,
+        7.449803352355957,
+        0.8251853585243225
+      ]
+    },
+    {
+      "id": "flower_bracket",
+      "triangles": 396,
+      "surfaces": 1,
+      "bytes": 35868,
+      "vertex_ao": true,
+      "bounds_min": [
+        -0.040000081062316895,
+        -1.100000023841858,
+        -0.699999988079071
+      ],
+      "bounds_max": [
+        2.6399998664855957,
+        0.32750001549720764,
+        0.699999988079071
+      ]
+    },
+    {
+      "id": "planter",
+      "triangles": 368,
+      "surfaces": 1,
+      "bytes": 18868,
+      "vertex_ao": true,
+      "bounds_min": [
+        -1.350000023841858,
+        0.0,
+        -1.350000023841858
+      ],
+      "bounds_max": [
+        1.350000023841858,
+        1.3300000429153442,
+        1.350000023841858
+      ]
+    },
+    {
+      "id": "pier_cap",
+      "triangles": 788,
+      "surfaces": 1,
+      "bytes": 56696,
+      "vertex_ao": true,
+      "bounds_min": [
+        -0.5249999761581421,
+        0.0,
+        -0.5249999761581421
+      ],
+      "bounds_max": [
+        0.5249999761581421,
+        2.0500001907348633,
+        0.5249999761581421
+      ]
+    },
+    {
+      "id": "rail_bevel",
+      "triangles": 28,
+      "surfaces": 1,
+      "bytes": 3312,
+      "vertex_ao": true,
+      "bounds_min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "bounds_max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "pavilion",
+      "triangles": 3882,
+      "surfaces": 1,
+      "bytes": 184376,
+      "vertex_ao": true,
+      "bounds_min": [
+        -3.6500000953674316,
+        0.0,
+        -3.6500000953674316
+      ],
+      "bounds_max": [
+        3.6500000953674316,
+        8.573800086975098,
+        3.6500000953674316
+      ]
+    },
+    {
+      "id": "observatory_palace",
+      "triangles": 31210,
+      "surfaces": 1,
+      "bytes": 1736768,
+      "vertex_ao": true,
+      "bounds_min": [
+        -19.450000762939453,
+        0.0,
+        -19.450000762939453
+      ],
+      "bounds_max": [
+        19.450000762939453,
+        24.55299949645996,
+        19.450000762939453
+      ]
+    },
+    {
+      "id": "windmill_tower",
+      "triangles": 5206,
+      "surfaces": 1,
+      "bytes": 269340,
+      "vertex_ao": true,
+      "bounds_min": [
+        -3.0,
+        0.0,
+        -3.0
+      ],
+      "bounds_max": [
+        3.0,
+        12.36400032043457,
+        3.0
+      ]
+    },
+    {
+      "id": "windmill_rotor",
+      "triangles": 1072,
+      "surfaces": 1,
+      "bytes": 60568,
+      "vertex_ao": true,
+      "bounds_min": [
+        -6.055562973022461,
+        -6.055562973022461,
+        -0.6000000238418579
+      ],
+      "bounds_max": [
+        6.055562973022461,
+        6.055562973022461,
+        0.3000001013278961
+      ]
+    },
+    {
+      "id": "airship",
+      "triangles": 3240,
+      "surfaces": 1,
+      "bytes": 153156,
+      "vertex_ao": true,
+      "bounds_min": [
+        -11.999988555908203,
+        -5.349999904632568,
+        -4.0
+      ],
+      "bounds_max": [
+        12.5,
+        4.0,
+        4.0
+      ]
+    }
+  ]
+}

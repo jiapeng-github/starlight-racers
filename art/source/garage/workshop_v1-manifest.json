@@ -1,0 +1,56 @@
+{
+  "source": "Original procedural Blender modeling, no third-party art",
+  "meshes": [
+    {
+      "name": "Floor sandstone",
+      "triangles": 188,
+      "uv": 1
+    },
+    {
+      "name": "Cream architectural trim",
+      "triangles": 16784,
+      "uv": 1
+    },
+    {
+      "name": "Warm ivory plaster",
+      "triangles": 13356,
+      "uv": 1
+    },
+    {
+      "name": "Teal enamel",
+      "triangles": 3972,
+      "uv": 1
+    },
+    {
+      "name": "Warm brushed brass",
+      "triangles": 7920,
+      "uv": 1
+    },
+    {
+      "name": "Honey wood",
+      "triangles": 564,
+      "uv": 1
+    },
+    {
+      "name": "Recessed navy",
+      "triangles": 4572,
+      "uv": 1
+    },
+    {
+      "name": "Stacked tire rubber",
+      "triangles": 744,
+      "uv": 1
+    },
+    {
+      "name": "Plant leaves",
+      "triangles": 6048,
+      "uv": 1
+    },
+    {
+      "name": "Platform strip light",
+      "triangles": 3008,
+      "uv": 1
+    }
+  ],
+  "triangles": 57156
+}

@@ -1,0 +1,631 @@
+{
+	"assets": [
+		{
+			"materials": [],
+			"meshes": 8,
+			"path": "res://assets/garage_v2/comet-p1.glb",
+			"source_bytes": 1665860,
+			"surfaces": 28,
+			"surfaces_with_lod": 28,
+			"triangles": 58600
+		},
+		{
+			"materials": [],
+			"meshes": 8,
+			"path": "res://assets/garage_v2/rover-a.glb",
+			"source_bytes": 2441952,
+			"surfaces": 14,
+			"surfaces_with_lod": 14,
+			"triangles": 64896
+		},
+		{
+			"materials": [],
+			"meshes": 10,
+			"path": "res://assets/models/garage/workshop_v1.glb",
+			"source_bytes": 3127940,
+			"surfaces": 10,
+			"surfaces_with_lod": 10,
+			"triangles": 57156
+		},
+		{
+			"materials": [],
+			"meshes": 7,
+			"path": "res://assets/models/garage/rover_v1.glb",
+			"source_bytes": 1615500,
+			"surfaces": 22,
+			"surfaces_with_lod": 22,
+			"triangles": 28596
+		},
+		{
+			"materials": [],
+			"meshes": 7,
+			"path": "res://assets/models/comet_v04.glb",
+			"source_bytes": 1829068,
+			"surfaces": 27,
+			"surfaces_with_lod": 27,
+			"triangles": 28632
+		},
+		{
+			"materials": [],
+			"meshes": 8,
+			"path": "res://assets/models/cloud_carnival/observatory_v04.glb",
+			"source_bytes": 1947536,
+			"surfaces": 8,
+			"surfaces_with_lod": 8,
+			"triangles": 50570
+		},
+		{
+			"materials": [],
+			"meshes": 2,
+			"path": "res://assets/models/cloud_carnival/floating_island_v04.glb",
+			"source_bytes": 154648,
+			"surfaces": 4,
+			"surfaces_with_lod": 4,
+			"triangles": 3548
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_carnival/cloud_v04.glb",
+			"source_bytes": 83348,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 3356
+		},
+		{
+			"materials": [],
+			"meshes": 2,
+			"path": "res://assets/models/cloud_carnival/bridge_arch_v04.glb",
+			"source_bytes": 81404,
+			"surfaces": 2,
+			"surfaces_with_lod": 2,
+			"triangles": 1780
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/airship.glb",
+			"source_bytes": 153156,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 3240
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/cloud_0.glb",
+			"source_bytes": 122364,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 4652
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/cloud_1.glb",
+			"source_bytes": 122372,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 4652
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/cloud_2.glb",
+			"source_bytes": 122372,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 4652
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/flower_bracket.glb",
+			"source_bytes": 35868,
+			"surfaces": 1,
+			"surfaces_with_lod": 0,
+			"triangles": 396
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/garden_island.glb",
+			"source_bytes": 421240,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 9868
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/observatory_palace.glb",
+			"source_bytes": 1736768,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 31210
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/pavilion.glb",
+			"source_bytes": 184376,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 3882
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/pier_cap.glb",
+			"source_bytes": 56696,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 788
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/planter.glb",
+			"source_bytes": 18868,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 368
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/rail_bevel.glb",
+			"source_bytes": 3312,
+			"surfaces": 1,
+			"surfaces_with_lod": 0,
+			"triangles": 28
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/shrub_flower.glb",
+			"source_bytes": 156860,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 5512
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/shrub_green.glb",
+			"source_bytes": 79896,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 2912
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/tree_blossom.glb",
+			"source_bytes": 249920,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 9148
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/tree_cypress.glb",
+			"source_bytes": 153292,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 5468
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/tree_sage.glb",
+			"source_bytes": 187152,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 6988
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/windmill_rotor.glb",
+			"source_bytes": 60568,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1072
+		},
+		{
+			"materials": [],
+			"meshes": 1,
+			"path": "res://assets/models/cloud_refined/windmill_tower.glb",
+			"source_bytes": 269340,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 5206
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/cabin_0_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/cabin_0_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/cabin_0_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/cabin_0.glb",
+			"source_bytes": 749508,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 16018
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/cabin_1_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/cabin_1_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/cabin_1_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/cabin_1.glb",
+			"source_bytes": 834492,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 17618
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/direction_sign_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/direction_sign_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/direction_sign_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/direction_sign.glb",
+			"source_bytes": 60076,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1016
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ice_arch_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ice_arch_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ice_arch_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ice_arch.glb",
+			"source_bytes": 156404,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 4708
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ice_pillar_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ice_pillar_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ice_pillar_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ice_pillar.glb",
+			"source_bytes": 46212,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 552
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ice_rock_0_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ice_rock_0_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ice_rock_0_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ice_rock_0.glb",
+			"source_bytes": 66036,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1104
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ice_rock_1_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ice_rock_1_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ice_rock_1_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ice_rock_1.glb",
+			"source_bytes": 66040,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1104
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ice_rock_2_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ice_rock_2_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ice_rock_2_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ice_rock_2.glb",
+			"source_bytes": 66036,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1104
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/mountain_0_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/mountain_0_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/mountain_0_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/mountain_0.glb",
+			"source_bytes": 95392,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1006
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/mountain_1_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/mountain_1_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/mountain_1_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/mountain_1.glb",
+			"source_bytes": 95392,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1006
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/ridge_beacon_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/ridge_beacon_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/ridge_beacon_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/ridge_beacon.glb",
+			"source_bytes": 69004,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1576
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snow_lantern_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snow_lantern_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snow_lantern_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snow_lantern.glb",
+			"source_bytes": 107748,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 1964
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snow_pine_0_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snow_pine_0_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snow_pine_0_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snow_pine_0.glb",
+			"source_bytes": 152724,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 5588
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snow_pine_1_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snow_pine_1_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snow_pine_1_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snow_pine_1.glb",
+			"source_bytes": 205100,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 7916
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snow_pine_2_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snow_pine_2_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snow_pine_2_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snow_pine_2.glb",
+			"source_bytes": 126544,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 4424
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snowbank_low_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snowbank_low_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snowbank_low_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snowbank_low.glb",
+			"source_bytes": 43232,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 760
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/snowbank_tall_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/snowbank_tall_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/snowbank_tall_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/snowbank_tall.glb",
+			"source_bytes": 43224,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 760
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraSharedAtlas",
+					"textures": {
+						"albedo": "res://assets/models/aurora_snowland/start_gate_aurora-albedo.png",
+						"emission": "res://assets/models/aurora_snowland/start_gate_aurora-emission.png",
+						"orm": "res://assets/models/aurora_snowland/start_gate_aurora-orm.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_snowland/start_gate.glb",
+			"source_bytes": 254212,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 5722
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraMountainAtlas",
+					"opaque": true,
+					"textures": {
+						"albedo": "res://assets/models/aurora_refined/mountain_massif_0_mountain-albedo.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_refined/mountain_massif_0.glb",
+			"source_bytes": 1590936,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 31950
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraMountainAtlas",
+					"opaque": true,
+					"textures": {
+						"albedo": "res://assets/models/aurora_refined/mountain_massif_1_mountain-albedo.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_refined/mountain_massif_1.glb",
+			"source_bytes": 1590940,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 31950
+		},
+		{
+			"materials": [
+				{
+					"name": "AuroraMountainAtlas",
+					"opaque": true,
+					"textures": {
+						"albedo": "res://assets/models/aurora_refined/mountain_massif_2_mountain-albedo.png"
+					}
+				}
+			],
+			"meshes": 1,
+			"path": "res://assets/models/aurora_refined/mountain_massif_2.glb",
+			"source_bytes": 1590944,
+			"surfaces": 1,
+			"surfaces_with_lod": 1,
+			"triangles": 31950
+		}
+	],
+	"aurora_assets": 18,
+	"aurora_manifest": "res://assets/models/aurora_snowland/manifest.json",
+	"aurora_triangles": 73946,
+	"engine": "4.6.3-stable (official)",
+	"failures": [],
+	"mountain_assets": 3,
+	"mountain_manifest": "res://assets/models/aurora_refined/mountain-manifest.json",
+	"mountain_triangles": 95850,
+	"scope": "Imported geometry, UV, atlas bindings, manifest consistency and controller interface; not a mobile benchmark. Aurora keeps its original 1024px albedo/ORM/emission atlas family and adds one opaque 2048px albedo atlas for refined mountains."
+}

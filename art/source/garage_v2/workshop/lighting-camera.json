@@ -1,0 +1,92 @@
+{
+  "lights": [
+    {
+      "name": "Warm window key",
+      "game_position": [
+        -3,
+        6,
+        2
+      ],
+      "power_watts": 800,
+      "size_m": 4,
+      "color_linear": [
+        1,
+        0.86,
+        0.68
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    {
+      "name": "Cool front fill",
+      "game_position": [
+        4,
+        4,
+        -4
+      ],
+      "power_watts": 500,
+      "size_m": 5,
+      "color_linear": [
+        0.72,
+        0.86,
+        1
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    },
+    {
+      "name": "Studio soft reflection",
+      "game_position": [
+        -3,
+        3,
+        -5
+      ],
+      "power_watts": 350,
+      "size_m": 3,
+      "color_linear": [
+        1,
+        0.95,
+        0.85
+      ],
+      "target": [
+        0,
+        0.3,
+        0
+      ]
+    }
+  ],
+  "camera_base_game": [
+    4,
+    2.9,
+    -7
+  ],
+  "target_game": [
+    0,
+    0.3,
+    0
+  ],
+  "vertical_fov": 43,
+  "h_offset_rule": "2*8.36*tan(radians(43)/2)*aspect*.145",
+  "car_scale": 1.16,
+  "car_y": 0.174,
+  "plinth_top_y": -0.36,
+  "view_transform": "AgX",
+  "exposure": 0.0,
+  "background_rule": "Car and platform hidden for all rays. Clean floor background contains neither car nor platform shadows/reflections. P3 must add live car/platform and floor contact shadow.",
+  "panorama_game_position": [
+    0,
+    0.65,
+    0
+  ],
+  "panorama_blender_rotation": [
+    1.5707963268,
+    0,
+    0
+  ]
+}

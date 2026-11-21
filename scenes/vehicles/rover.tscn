@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://src/vehicle/comet_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/garage_v2/rover-a.glb" id="2"]
+[node name="Rover" type="Node3D"]
+script = ExtResource("1")
+wheel_radius = 0.545
+nitro_length = 0.80
+nitro_width = 0.17
+nitro_tint = Color(0.08, 0.8, 0.95, 1)
+add_nitro_nozzles = true
+[node name="Model" parent="." instance=ExtResource("2")]

@@ -1,0 +1,16 @@
+.godot/
+builds/
+*.tmp
+*.keystore
+*.p12
+*.mobileprovision
+.DS_Store
+
+__pycache__/
+*.pyc
+*.blend1
+docs/previews/
+art/renders/
+*.jks
+.env
+.env.*

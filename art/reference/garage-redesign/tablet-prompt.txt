@@ -1,0 +1,26 @@
+Mode: Built-in image_gen
+Intent: UI concept redesign using the prior concept for art direction and the actual game screenshots for vehicle identities.
+Output: garage-tablet-concept-v1.png
+
+Use case: ui-mockup.
+Create a completely redesigned, premium polished landscape 16:9 game garage screen concept for the existing Chinese children's racing game 星途赛车. Full-bleed front-facing screenshot mockup, preferably 2048x1152. This is a proposed art direction, not a photograph of a tablet and not a collage.
+
+INPUT ROLES: Image 1 is the prior art-direction reference for warm storybook workshop lighting and premium tactile materials ONLY; do not simply reproduce its layout. Image 2 is the current actual blue Comet garage, use it as the vehicle identity and existing functionality reference. Image 3 is the actual orange Explorer A-design, use its exact vehicle identity for the orange thumbnail. Redesign the entire interface composition with generous spacing; retain both established vehicle designs.
+
+ART DIRECTION: Beautiful cinematic stylized 3D, refined family animation feature quality, smooth rounded forms and believable toy-scale materials. Sunlit cream-stone cloud-top atelier, elegant tall arched windows looking onto bright soft clouds and distant turquoise domed towers. Muted teal wooden tool cabinets, a few carefully composed trophies and tools in the background. Bright uplifting daylight, soft warm highlights, cool sky fill, restrained ambient occlusion and soft contact shadows. Rich saturated cobalt and turquoise car paint, warm gold accents, navy typography. Crisp highly readable UI and no distracting bloom. The room supports the car and stays visually quiet.
+
+LAYOUT:
+- Safe padding around all four edges. Small tasteful star emblem and exact title “星途车库” upper left, not an enormous banner. Two circular sound/settings icon buttons upper right.
+- Left approximately 63% of screen is an expansive true-3D showroom stage. The blue Comet is the absolute hero, large, fully visible front three-quarter view pointing slightly to the right, all wheels within frame, beautiful rounded cobalt body with turquoise wheel arches, a single broad golden racing stripe, glass bubble cockpit, star wheel hubs and turquoise spoiler. Preserve image 2's established vehicle silhouette, do not replace it with another sports car. Sculpted cream and teal circular display plinth, fine golden rim, soft grounded shadows. The car should feel substantial and inviting, not cramped by UI.
+- Discreet curved rotation arrows and exact small caption “拖动旋转” along the front rim, plus two small circular reset / autoplay icon buttons near the display edge.
+- Bottom left, two elegant horizontally aligned vehicle selection cards only, with roomy thumbnails and a short name. First selected card shows the same blue car and exact label “蓝色彗星”, thin luminous turquoise selected outline and small checkmark. Second shows the actual image 3 orange Explorer: compact friendly orange body, dark teal roof and wheel arches, squared rounded headlight rings, gold hood stripe, chunky tires, roof rack carrying a rolled green camping mat and two round roof lamps. Label exactly “橙色探险家”. Do not use image 1's old open-top orange buggy.
+- Right approximately 32% of screen is one coherent cream porcelain card with softly rounded corners, a very fine warm golden outline and restrained shadow, from below the top icons to bottom safe area. All content comfortably fits without scrolling.
+- At top of right card, large navy selected car name “蓝色彗星”, then understated descriptor “直道快 · 氮气长”.
+- Immediately below, five clean evenly spaced horizontal stat rows, one small navy icon and Chinese label on left, five separate rounded segments on right. All five rows are simultaneously visible. EXACT labels and ratings: “极速” five turquoise filled segments, “提速” three filled and two pale segments, “转向” three filled and two pale segments, “耐擦碰” three filled and two pale segments, “氮气持久” four filled and one pale segment. Small numeric ratings at the right respectively “5/5”, “3/5”, “3/5”, “3/5”, “4/5”. Segments show vehicle capabilities, not upgrade progression.
+- Below stats, a compact wide landscape map destination tile with a lovely cloud-racing bridge and domed tower thumbnail; clear exact name “云端嘉年华” and small chevron for changing the map. It should be secondary to the vehicle and stats.
+- Below map, two generously sized segmented mode buttons “友谊赛” and “自由试驾”; friendly selected in teal.
+- Next a single row “辅助驾驶” with an on-state teal toggle.
+- At card bottom a broad tactile golden yellow rounded primary button “出发！” with a navy forward arrow, the strongest call to action.
+
+TYPOGRAPHY: Clear elegant rounded Simplified Chinese sans-serif, navy ink, accurate labels, no tiny paragraphs. Clean aligned edges and strong hierarchy suited to an eight-year-old using touch. Practical game UI with ~44px+ touch targets at logical tablet scale. No currency, prices, locks, purchases, gacha, level-up controls, fake extra cars, score radar polygons, unnecessary slogans, desktop window chrome, device frame, watermark, or technical developer annotations. The final must look like one coherent high-end finished game garage proposal with highly legible UI, a dominant collectible-looking car and sophisticated yet playful workmanship.
+

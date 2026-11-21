@@ -1,0 +1,21 @@
+{
+  "asset": "floating_island",
+  "blender": "4.5.14 LTS",
+  "source": "Original deterministic geometry and procedural textures; no third-party assets",
+  "game_axes": "-Z forward, +Y up, metres",
+  "meshes": [
+    {
+      "name": "mat_island_sandstone",
+      "triangles": 672,
+      "uv_layers": 1,
+      "materials": 3
+    },
+    {
+      "name": "mat_island_turf",
+      "triangles": 2876,
+      "uv_layers": 1,
+      "materials": 1
+    }
+  ],
+  "triangles": 3548
+}

@@ -1,0 +1,103 @@
+{
+  "source": "Original procedural Blender geometry and atlas, no third-party assets",
+  "axes": "Godot +Y up, -Z forward",
+  "runtime_material": "Shared kit-albedo.png / kit-orm.png applied by CloudScenery",
+  "assets": [
+    {
+      "id": "cloud_0",
+      "triangles": 1908,
+      "surfaces": 1,
+      "bytes": 43204
+    },
+    {
+      "id": "cloud_1",
+      "triangles": 2070,
+      "surfaces": 1,
+      "bytes": 46780
+    },
+    {
+      "id": "cloud_2",
+      "triangles": 2148,
+      "surfaces": 1,
+      "bytes": 48496
+    },
+    {
+      "id": "garden_island",
+      "triangles": 8416,
+      "surfaces": 1,
+      "bytes": 225204
+    },
+    {
+      "id": "tree_sage",
+      "triangles": 2596,
+      "surfaces": 1,
+      "bytes": 60572
+    },
+    {
+      "id": "tree_blossom",
+      "triangles": 2596,
+      "surfaces": 1,
+      "bytes": 60580
+    },
+    {
+      "id": "shrub_green",
+      "triangles": 840,
+      "surfaces": 1,
+      "bytes": 19956
+    },
+    {
+      "id": "shrub_flower",
+      "triangles": 4872,
+      "surfaces": 1,
+      "bytes": 114044
+    },
+    {
+      "id": "planter",
+      "triangles": 368,
+      "surfaces": 1,
+      "bytes": 15644
+    },
+    {
+      "id": "pier_cap",
+      "triangles": 788,
+      "surfaces": 1,
+      "bytes": 46400
+    },
+    {
+      "id": "rail_bevel",
+      "triangles": 28,
+      "surfaces": 1,
+      "bytes": 2772
+    },
+    {
+      "id": "pavilion",
+      "triangles": 2058,
+      "surfaces": 1,
+      "bytes": 67328
+    },
+    {
+      "id": "observatory_palace",
+      "triangles": 27530,
+      "surfaces": 1,
+      "bytes": 1103020
+    },
+    {
+      "id": "airship",
+      "triangles": 3240,
+      "surfaces": 1,
+      "bytes": 125064
+    },
+    {
+      "id": "windmill_tower",
+      "triangles": 934,
+      "surfaces": 1,
+      "bytes": 50672
+    },
+    {
+      "id": "windmill_rotor",
+      "triangles": 6992,
+      "surfaces": 1,
+      "bytes": 489152
+    }
+  ]
+}

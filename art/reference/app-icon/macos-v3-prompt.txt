@@ -1,0 +1,8 @@
+Built-in image_gen edit, transparent_background=true.
+Input: assets/ui/app_icon_v2.png
+Generated source: macos-v3-source.png
+Runtime PNG: assets/ui/app_icon_macos.png (1024 px)
+Native icon: assets/ui/app_icon_macos.icns (16–1024 px)
+Rebuild native icon: bash tools/build_macos_icon.sh
+
+Precise app icon adaptation of the attached EXISTING artwork, not a logo redesign. Preserve the original car, gold star, comet trails, colors and composition as closely as possible. Only turn the current edge-to-edge square into a macOS Dock icon: uniformly scale the ENTIRE existing square artwork down to about 80% of the output canvas width and height; center it with even 10% margins on all four sides. Clip that square to the classic macOS continuous rounded-square / squircle shape, with generous smooth corners, approximately a 22%-of-tile corner radius. The artwork fills the rounded tile, but absolutely nothing extends outside its silhouette. The canvas outside the rounded tile MUST be genuine alpha transparency, including all margins and corners, not black, gray, white or checkerboard pixels. Add only a very subtle soft shadow immediately below the tile, no white border, no extra bevel/frame, no words. The result is ONE centered finished macOS app icon on transparent square 1024x1024 canvas. The rounded tile should occupy the same visual footprint as standard macOS Dock icons, not the entire square canvas. Do not redraw the car or alter any subject. No device mockup, no Dock background, no additional icons.

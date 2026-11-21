@@ -1,0 +1,457 @@
+{
+  "revision": 2,
+  "source": "Original procedural Blender geometry and original palette atlas; no third-party assets",
+  "axes": "GLB Godot +Y up, -Z front; editable Blender +Z up",
+  "material": "AuroraSharedAtlas: opaque albedo + roughness/metalness + emissive warm/cyan tiles",
+  "atlas_size": [
+    1024,
+    1024
+  ],
+  "collision": "Decorative meshes only. Track supplies continuous road and guardrail collision.",
+  "assets": [
+    {
+      "id": "snow_pine_0",
+      "triangles": 5588,
+      "surfaces": 1,
+      "bytes": 152724,
+      "bounds_min": [
+        -2.703,
+        0.0,
+        -2.478
+      ],
+      "bounds_max": [
+        2.798,
+        10.4,
+        3.007
+      ],
+      "size": [
+        5.501,
+        10.4,
+        5.485
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Staggered radial evergreen boughs with individual offset snow pillows, exposed green tips and branch gaps; 4 tiers"
+    },
+    {
+      "id": "snow_pine_1",
+      "triangles": 7916,
+      "surfaces": 1,
+      "bytes": 205100,
+      "bounds_min": [
+        -2.586,
+        0.0,
+        -2.483
+      ],
+      "bounds_max": [
+        2.847,
+        13.05,
+        2.631
+      ],
+      "size": [
+        5.433,
+        13.05,
+        5.114
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Staggered radial evergreen boughs with individual offset snow pillows, exposed green tips and branch gaps; 5 tiers"
+    },
+    {
+      "id": "snow_pine_2",
+      "triangles": 4424,
+      "surfaces": 1,
+      "bytes": 126544,
+      "bounds_min": [
+        -3.072,
+        0.0,
+        -2.909
+      ],
+      "bounds_max": [
+        2.824,
+        8.6,
+        2.887
+      ],
+      "size": [
+        5.896,
+        8.6,
+        5.796
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Staggered radial evergreen boughs with individual offset snow pillows, exposed green tips and branch gaps; 3 tiers"
+    },
+    {
+      "id": "ice_rock_0",
+      "triangles": 1104,
+      "surfaces": 1,
+      "bytes": 66036,
+      "bounds_min": [
+        -3.205,
+        0.0,
+        -2.245
+      ],
+      "bounds_max": [
+        3.304,
+        4.139,
+        2.665
+      ],
+      "size": [
+        6.509,
+        4.139,
+        4.91
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Layered opaque glacial rock facets with thick snow shelves; no alpha sorting"
+    },
+    {
+      "id": "ice_rock_1",
+      "triangles": 1104,
+      "surfaces": 1,
+      "bytes": 66040,
+      "bounds_min": [
+        -4.115,
+        0.0,
+        -2.634
+      ],
+      "bounds_max": [
+        4.374,
+        8.035,
+        3.208
+      ],
+      "size": [
+        8.489,
+        8.035,
+        5.842
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Layered opaque glacial rock facets with thick snow shelves; no alpha sorting"
+    },
+    {
+      "id": "ice_rock_2",
+      "triangles": 1104,
+      "surfaces": 1,
+      "bytes": 66036,
+      "bounds_min": [
+        -4.905,
+        0.0,
+        -2.304
+      ],
+      "bounds_max": [
+        5.293,
+        5.565,
+        2.721
+      ],
+      "size": [
+        10.198,
+        5.565,
+        5.025
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Layered opaque glacial rock facets with thick snow shelves; no alpha sorting"
+    },
+    {
+      "id": "cabin_0",
+      "triangles": 16018,
+      "surfaces": 1,
+      "bytes": 749508,
+      "bounds_min": [
+        -4.828,
+        -0.0,
+        -5.05
+      ],
+      "bounds_max": [
+        5.011,
+        9.4,
+        4.275
+      ],
+      "size": [
+        9.839,
+        9.4,
+        9.325
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Timber cabin with built gable, copper eaves, thick scalloped snow, raised frames and emissive warm window panes"
+    },
+    {
+      "id": "cabin_1",
+      "triangles": 17618,
+      "surfaces": 1,
+      "bytes": 834492,
+      "bounds_min": [
+        -5.828,
+        -0.0,
+        -7.0
+      ],
+      "bounds_max": [
+        5.879,
+        10.65,
+        5.959
+      ],
+      "size": [
+        11.707,
+        10.65,
+        12.959
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Timber cabin with built gable, copper eaves, thick scalloped snow, raised frames and emissive warm window panes"
+    },
+    {
+      "id": "snow_lantern",
+      "triangles": 1964,
+      "surfaces": 1,
+      "bytes": 107748,
+      "bounds_min": [
+        -0.796,
+        0.0,
+        -0.816
+      ],
+      "bounds_max": [
+        0.902,
+        5.48,
+        0.777
+      ],
+      "size": [
+        1.698,
+        5.48,
+        1.593
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Opaque honey-glass lantern, gold rings, sculpted snow cap; emissive atlas, no dynamic light"
+    },
+    {
+      "id": "snowbank_low",
+      "triangles": 760,
+      "surfaces": 1,
+      "bytes": 43232,
+      "bounds_min": [
+        -4.316,
+        0.0,
+        -1.694
+      ],
+      "bounds_max": [
+        4.194,
+        1.2,
+        1.667
+      ],
+      "size": [
+        8.51,
+        1.2,
+        3.361
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Soft closed snow berm, asymmetric wind-sculpted shoulder; decorative only"
+    },
+    {
+      "id": "snowbank_tall",
+      "triangles": 760,
+      "surfaces": 1,
+      "bytes": 43224,
+      "bounds_min": [
+        -5.395,
+        0.0,
+        -1.976
+      ],
+      "bounds_max": [
+        5.242,
+        2.0,
+        1.945
+      ],
+      "size": [
+        10.637,
+        2.0,
+        3.921
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Soft closed snow berm, asymmetric wind-sculpted shoulder; decorative only"
+    },
+    {
+      "id": "ice_arch",
+      "triangles": 4708,
+      "surfaces": 1,
+      "bytes": 156404,
+      "bounds_min": [
+        -15.371,
+        0.0,
+        -2.956
+      ],
+      "bounds_max": [
+        15.432,
+        20.95,
+        2.573
+      ],
+      "size": [
+        30.803,
+        20.95,
+        5.529
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Open elliptical ice gateway; split-open roof and large camera-safe volume",
+      "clearance": {
+        "inside_width_m": 22,
+        "vertical_side_clearance_m": 12,
+        "centre_clearance_m": 18,
+        "travel_axis": "Z",
+        "depth_m": 4.6
+      }
+    },
+    {
+      "id": "ice_pillar",
+      "triangles": 552,
+      "surfaces": 1,
+      "bytes": 46212,
+      "bounds_min": [
+        -2.041,
+        0.0,
+        -2.066
+      ],
+      "bounds_max": [
+        2.26,
+        12.084,
+        1.829
+      ],
+      "size": [
+        4.301,
+        12.084,
+        3.895
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Independent tall faceted ice-wall pillar, place outside track and camera corridor"
+    },
+    {
+      "id": "start_gate",
+      "triangles": 5722,
+      "surfaces": 1,
+      "bytes": 254212,
+      "bounds_min": [
+        -13.384,
+        0.0,
+        -1.657
+      ],
+      "bounds_max": [
+        13.423,
+        13.8,
+        1.595
+      ],
+      "size": [
+        26.807,
+        13.8,
+        3.252
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Timber and gold star festival gateway with snow cap and pennants",
+      "clearance": {
+        "inside_width_m": 21.9,
+        "clear_height_m": 10.88,
+        "travel_axis": "Z"
+      }
+    },
+    {
+      "id": "ridge_beacon",
+      "triangles": 1576,
+      "surfaces": 1,
+      "bytes": 69004,
+      "bounds_min": [
+        -2.588,
+        0.0,
+        -2.546
+      ],
+      "bounds_max": [
+        2.793,
+        11.15,
+        2.582
+      ],
+      "size": [
+        5.381,
+        11.15,
+        5.128
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Warm star-topped ridge lighthouse, open lamp enclosure and sculpted snow roof"
+    },
+    {
+      "id": "mountain_0",
+      "triangles": 1006,
+      "surfaces": 1,
+      "bytes": 95392,
+      "bounds_min": [
+        -57.879,
+        0.0,
+        -44.434
+      ],
+      "bounds_max": [
+        65.62,
+        70.0,
+        48.775
+      ],
+      "size": [
+        123.499,
+        70.0,
+        93.209
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Ridged distant snow massif; three broad rock/snow strata, opaque low-cost horizon mesh"
+    },
+    {
+      "id": "mountain_1",
+      "triangles": 1006,
+      "surfaces": 1,
+      "bytes": 95392,
+      "bounds_min": [
+        -71.6,
+        0.0,
+        -54.514
+      ],
+      "bounds_max": [
+        76.235,
+        84.0,
+        55.574
+      ],
+      "size": [
+        147.835,
+        84.0,
+        110.088
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Ridged distant snow massif; three broad rock/snow strata, opaque low-cost horizon mesh"
+    },
+    {
+      "id": "direction_sign",
+      "triangles": 1016,
+      "surfaces": 1,
+      "bytes": 60076,
+      "bounds_min": [
+        -1.605,
+        0.0,
+        -0.693
+      ],
+      "bounds_max": [
+        1.732,
+        3.66,
+        0.682
+      ],
+      "size": [
+        3.337,
+        3.66,
+        1.375
+      ],
+      "front": "-Z",
+      "origin": "ground centre",
+      "design": "Raised ivory chevron on teal-and-gold sign, snow cap; points +X when viewed toward +Z"
+    }
+  ]
+}

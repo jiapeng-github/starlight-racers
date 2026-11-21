@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MapDefinition" load_steps=2 format=3]
+[ext_resource type="Script" path="res://src/content/map_definition.gd" id="1"]
+[resource]
+script = ExtResource("1")
+id = "cloud_carnival"
+display_name = "云端嘉年华"
+preload_directories = PackedStringArray("res://assets/models/cloud_refined", "res://assets/models/cloud_carnival", "res://assets/textures/cloud_refined")
+description = "彩虹 S 弯 · 星穹爬坡 · 花园连弯 · 风车高桥"
+radius_x = 70.0
+radius_z = 100.0
+road_color = Color(0.91, 0.84, 0.72, 1)
+accent_color = Color(0.94, 0.54, 0.29, 1)
+sky_color = Color(0.55, 0.8, 0.91, 1)
+
+world_scene_path = "res://scenes/worlds/cloud_carnival.tscn"
+content_revision = 5
+route_anchors = PackedVector3Array(0, 0, 220, 85, 0, 220, 155, 5, 180, 195, 11, 100, 165, 14, 30, 205, 10, -45, 220, 7, -125, 155, 10, -190, 65, 15, -180, -10, 20, -210, -95, 21, -205, -150, 17, -130, -115, 12, -55, -150, 8, 15, -235, 12, 65, -250, 16, 145, -185, 12, 210, -95, 5, 195, -40, 1, 210)

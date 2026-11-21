@@ -1,0 +1,49 @@
+{
+  "direction": "A rally explorer selected by user 2026-10-12",
+  "source": "Original authored geometry, generated concept used as visual reference",
+  "triangles": 64896,
+  "meshes": [
+    {
+      "name": "Body",
+      "triangles": 44568,
+      "uv": 3
+    },
+    {
+      "name": "Glazing",
+      "triangles": 3048,
+      "uv": 1
+    },
+    {
+      "name": "WheelMesh",
+      "triangles": 4236,
+      "uv": 1
+    },
+    {
+      "name": "WheelMesh.001",
+      "triangles": 4236,
+      "uv": 1
+    },
+    {
+      "name": "WheelMesh.002",
+      "triangles": 4236,
+      "uv": 1
+    },
+    {
+      "name": "WheelMesh.003",
+      "triangles": 4236,
+      "uv": 1
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 168,
+      "uv": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 168,
+      "uv": 1
+    }
+  ],
+  "wheel_radius": 0.545,
+  "wheel_bottom": -0.445
+}

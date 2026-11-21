@@ -1,0 +1,41 @@
+{
+  "source": "Original procedural Blender modeling, no third-party art",
+  "meshes": [
+    {
+      "name": "Body",
+      "triangles": 7588,
+      "uv": 1
+    },
+    {
+      "name": "Wheel",
+      "triangles": 4988,
+      "uv": 1
+    },
+    {
+      "name": "Wheel.001",
+      "triangles": 4988,
+      "uv": 1
+    },
+    {
+      "name": "Wheel.002",
+      "triangles": 4988,
+      "uv": 1
+    },
+    {
+      "name": "Wheel.003",
+      "triangles": 4988,
+      "uv": 1
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 528,
+      "uv": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 528,
+      "uv": 1
+    }
+  ],
+  "triangles": 28596
+}

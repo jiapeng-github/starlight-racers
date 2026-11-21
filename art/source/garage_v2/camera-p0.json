@@ -1,0 +1,22 @@
+{
+  "units": "Godot meters, Y up, car forward -Z",
+  "position": [
+    4,
+    2.9,
+    -7
+  ],
+  "look_at": [
+    0,
+    0.3,
+    0
+  ],
+  "vertical_fov_degrees": 43,
+  "horizontal_offset": "2 * 8.36 * tan(radians(43)/2) * aspect * 0.145",
+  "car_scale": 1.16,
+  "car_y": 0.06,
+  "platform_top_y": -0.36,
+  "fixed_stage_radius": 2.85,
+  "background_reframe": "render each aspect with matching camera, never stretch",
+  "blender_axis_mapping": "Godot (x,y,z) = Blender (x,z,-y); verify with axis marker on first export",
+  "status": "P0 camera baseline; P1 geometry must be reframed if silhouette exceeds protected area"
+}

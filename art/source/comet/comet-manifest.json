@@ -1,0 +1,51 @@
+{
+  "asset": "comet",
+  "blender": "4.5.14 LTS",
+  "source": "Original deterministic geometry and procedural textures; no third-party assets",
+  "game_axes": "-Z forward, +Y up, metres",
+  "meshes": [
+    {
+      "name": "Body",
+      "triangles": 20824,
+      "uv_layers": 1,
+      "materials": 9
+    },
+    {
+      "name": "Wheel",
+      "triangles": 1840,
+      "uv_layers": 1,
+      "materials": 4
+    },
+    {
+      "name": "Wheel.001",
+      "triangles": 1840,
+      "uv_layers": 1,
+      "materials": 4
+    },
+    {
+      "name": "Wheel.002",
+      "triangles": 1840,
+      "uv_layers": 1,
+      "materials": 4
+    },
+    {
+      "name": "Wheel.003",
+      "triangles": 1840,
+      "uv_layers": 1,
+      "materials": 4
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 224,
+      "uv_layers": 1,
+      "materials": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 224,
+      "uv_layers": 1,
+      "materials": 1
+    }
+  ],
+  "triangles": 28632
+}

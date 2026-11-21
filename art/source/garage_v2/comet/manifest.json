@@ -1,0 +1,48 @@
+{
+  "phase": "P1 candidate, not approved production asset",
+  "source": "Original geometry; no external assets",
+  "blender": "4.5.14 LTS",
+  "triangles": 58600,
+  "meshes": [
+    {
+      "name": "Body",
+      "triangles": 37816,
+      "uv_layers": 1
+    },
+    {
+      "name": "Glazing",
+      "triangles": 3024,
+      "uv_layers": 1
+    },
+    {
+      "name": "WheelMesh",
+      "triangles": 4328,
+      "uv_layers": 1
+    },
+    {
+      "name": "WheelMesh.001",
+      "triangles": 4328,
+      "uv_layers": 1
+    },
+    {
+      "name": "WheelMesh.002",
+      "triangles": 4328,
+      "uv_layers": 1
+    },
+    {
+      "name": "WheelMesh.003",
+      "triangles": 4328,
+      "uv_layers": 1
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 224,
+      "uv_layers": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 224,
+      "uv_layers": 1
+    }
+  ]
+}

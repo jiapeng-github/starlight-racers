@@ -1,0 +1,24 @@
+Mode: Built-in image_gen
+Intent: Phone landscape adaptation of garage-tablet-concept-v1.png.
+Output: garage-phone-concept-v1.png
+
+Use case: ui-mockup.
+Create the matching PHONE LANDSCAPE version of the supplied newly designed 星途车库 garage concept. Reference image 1 is the approved-for-this-exploration tablet art direction and vehicle identities; preserve its premium cinematic stylized 3D quality, cream/cloud/teal/gold palette, blue Comet and orange Explorer A designs. This is a responsive UI redesign, not a simple resized tablet screenshot.
+One full-bleed front-facing screen only, no device frame, no comparison collage. Wide phone landscape aspect ratio approximately 19.5:9, about 1950x900. Compose with reserved lateral safe margins, as if the logical screen is 844x390. Text and controls must remain big enough at this logical scale: main touch targets at least roughly 44 logical pixels high.
+
+Background: same beautiful cloud-top atelier, arched windows, cream stone and teal tool cabinets, soft warm sunshine, rich high-quality rounded car materials and bright cloud city outside. Use the background as a quiet frame. The blue Comet dominates the left 62% on a cream and turquoise turntable, entire car visible in low front three-quarter view, all wheels included. Preserve the reference silhouette, bubble canopy, turquoise arches, cobalt body, gold center stripe, star wheel hubs, turquoise spoiler. Large inviting car, do not shrink it to a thumbnail. Beautiful PBR paint and soft contact shadows.
+
+RESPONSIVE LAYOUT:
+- Slim top row: a small star plus title “星途车库” at upper left. Two neat round sound and settings icon buttons upper right with comfortable tap areas.
+- Left showroom below header: hero car and plinth. Small circular reset and auto-rotate icon buttons along the right edge of the plinth, outside the car's silhouette.
+- A compact name row above the bottom selection cards: exact “蓝色彗星” in navy, and a clearly tappable cream button with a tiny five-bar icon and text “属性” with a chevron. This opens the five-stat details sheet; do not render the five rows on the phone's main page. Do not show an open overlay or inset screenshot. No explanatory developer annotations.
+- At very bottom left two wide clean selection cards. Blue car thumbnail plus exact short label “彗星”, orange car thumbnail plus exact short label “探险家”. Blue is selected with a fine cyan rim and a checkmark. The orange is the roof-rack Explorer with rolled camping mat, dark teal body upper half, orange lower body, rounded square headlight rings, no open-top buggy.
+- Right approximately 32% width: compact single cream rounded departure panel fitting entirely within screen with ample inner padding. Label “准备出发” at top.
+- In this panel, a short map tile with a cloud bridge thumbnail, exact name “云端嘉年华”, small chevron.
+- Under it, generously sized two-way segmented buttons “友谊赛” and “自由试驾”, friendly selected in teal.
+- One row exact “辅助驾驶” and a clear on-state toggle.
+- Golden yellow large bottom button exact “出发！” and navy right arrow, strongest visual action.
+- Arrange vertically with no scrollbar and no clipped controls. Keep text density very low and touch targets generous. Use less ornament than tablet to preserve phone clarity.
+
+TYPOGRAPHY: accurate Simplified Chinese, crisp rounded sans-serif navy text. High-end refined children’s game screen. No prices, currency, locks, progression, tiny statistical text, radar chart, unnecessary slogans, desktop chrome, device frame, watermark, technical annotations, or old five-stat tablet panel squeezed into the phone. Render one coherent polished phone garage proposal.
+

@@ -1,0 +1,111 @@
+{
+  "scope": "Material/UV packing only; no geometry decimation",
+  "before": [
+    {
+      "name": "Body",
+      "triangles": 44568,
+      "surfaces": 15
+    },
+    {
+      "name": "Glazing",
+      "triangles": 3048,
+      "surfaces": 1
+    },
+    {
+      "name": "WheelMesh",
+      "triangles": 4236,
+      "surfaces": 4
+    },
+    {
+      "name": "WheelMesh.001",
+      "triangles": 4236,
+      "surfaces": 4
+    },
+    {
+      "name": "WheelMesh.002",
+      "triangles": 4236,
+      "surfaces": 4
+    },
+    {
+      "name": "WheelMesh.003",
+      "triangles": 4236,
+      "surfaces": 4
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 168,
+      "surfaces": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 168,
+      "surfaces": 1
+    }
+  ],
+  "after": [
+    {
+      "name": "Body",
+      "triangles": 44568,
+      "surfaces": 3
+    },
+    {
+      "name": "Glazing",
+      "triangles": 3048,
+      "surfaces": 1
+    },
+    {
+      "name": "WheelMesh",
+      "triangles": 4236,
+      "surfaces": 2
+    },
+    {
+      "name": "WheelMesh.001",
+      "triangles": 4236,
+      "surfaces": 2
+    },
+    {
+      "name": "WheelMesh.002",
+      "triangles": 4236,
+      "surfaces": 2
+    },
+    {
+      "name": "WheelMesh.003",
+      "triangles": 4236,
+      "surfaces": 2
+    },
+    {
+      "name": "ExhaustLeft",
+      "triangles": 168,
+      "surfaces": 1
+    },
+    {
+      "name": "ExhaustRight",
+      "triangles": 168,
+      "surfaces": 1
+    }
+  ],
+  "glb_bytes": 2441952,
+  "textures": [
+    {
+      "name": "coat.png",
+      "bytes": 845
+    },
+    {
+      "name": "details.png",
+      "bytes": 888
+    },
+    {
+      "name": "emission.png",
+      "bytes": 867
+    },
+    {
+      "name": "orm.png",
+      "bytes": 863
+    },
+    {
+      "name": "paint.png",
+      "bytes": 22023
+    }
+  ],
+  "texture_rgba8_mip_estimate_bytes": 5941930
+}

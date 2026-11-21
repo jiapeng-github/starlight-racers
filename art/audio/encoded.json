@@ -1,0 +1,17 @@
+[
+  {
+    "file": "assets/audio/music/garage.ogg",
+    "bytes": 906764,
+    "source": "art/audio/source/garage.wav"
+  },
+  {
+    "file": "assets/audio/music/cloud.ogg",
+    "bytes": 1013511,
+    "source": "art/audio/source/cloud.wav"
+  },
+  {
+    "file": "assets/audio/music/aurora.ogg",
+    "bytes": 1129395,
+    "source": "art/audio/source/aurora.wav"
+  }
+]

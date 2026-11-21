@@ -1,0 +1,10 @@
+{
+  "authoring": "Original synthesized ambience; tools/generate_cloud_ambience.py; no third-party recordings",
+  "license": "Project original assets",
+  "loops": [
+    "wind.wav",
+    "waterfall.wav",
+    "garden.wav"
+  ],
+  "rate": 22050
+}
