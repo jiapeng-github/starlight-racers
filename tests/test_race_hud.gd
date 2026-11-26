@@ -121,9 +121,34 @@ func run() -> void:
 	await click_at(hud.skip_button.get_global_rect().get_center())
 	await settle()
 	check(race.tutorial.step==DriveTutorial.Step.DONE and not hud.tutorial_label.visible,"Skip teaching remains interactive")
-	race.friendly = false
+	# On a tablet the steering finger can already own mouse emulation. The
+	# second finger must be able to skip through raw touch dispatch alone.
+	race.tutorial = DriveTutorial.new()
+	race.tutorial_notified = false
 	await settle()
-	check(hud.rank_total.text.is_empty() and hud.rank.text=="∞","Free drive does not show fictional rank")
+	var steering_point := hud.pads.left.get_global_rect().get_center() as Vector2
+	var skip_point := hud.skip_button.get_global_rect().get_center()
+	finger(0, steering_point, true)
+	await settle()
+	finger(1, skip_point, true)
+	await settle()
+	finger(1, skip_point, false, true)
+	await settle()
+	check(race.tutorial.step != DriveTutorial.Step.DONE, "Canceled touch does not skip the lesson")
+	finger(1, skip_point, true)
+	await settle()
+	finger(1, skip_point, false)
+	await settle()
+	check(race.tutorial.status == "skipped" and race.tutorial_notified and not hud.skip_button.visible, "A second finger can tap Skip while steering")
+	check(DriveInput.steering() < 0, "Skipping does not interrupt the steering finger")
+	finger(0, steering_point, false)
+	var ranked_info_width := hud.info.size.x
+	race.friendly = false
+	hud.relayout()
+	await settle()
+	check(not hud.rank.visible and not hud.rank_total.visible and not hud.medal.visible, "Free drive hides the rank and trophy")
+	check(hud.info.size.x < ranked_info_width and hud.info.get_global_rect().encloses(hud.timer.get_global_rect()), "Practice timing fits the compact info panel")
+	check(hud.lap.visible and hud.timer.visible, "Free drive still shows laps and time")
 	shot("free-drive")
 	race.phase = RaceSession.Phase.COUNTDOWN
 	race.countdown = 2

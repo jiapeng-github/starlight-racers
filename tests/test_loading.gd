@@ -94,7 +94,7 @@ func run() -> void:
 		app.start_race()
 		if after_scene:
 			while app.is_loading and not is_instance_valid(app.session): await get_tree().process_frame
-		app._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+		get_window().go_back_requested.emit()
 		await wait_loading()
 		await frames(4)
 		check(app.menu != null and app.session == null and app.overlay == null, "Cancel restores clean garage")

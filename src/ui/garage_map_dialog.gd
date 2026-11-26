@@ -18,14 +18,8 @@ var selection_marks: Array[Label] = []
 var scroll: ScrollContainer
 var content: Control
 var _closing := false
-var _previous_quit_on_go_back := true
-var _owns_back_setting := false
 
 func _ready() -> void:
-	# Android's default Back behavior would quit the app before returning to the garage.
-	_previous_quit_on_go_back = get_tree().quit_on_go_back
-	get_tree().quit_on_go_back = false
-	_owns_back_setting = true
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = GarageStyle.theme()
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -47,9 +41,10 @@ func _ready() -> void:
 	card.add_child(subtitle)
 	close_button = Button.new()
 	close_button.text = "×"
+	close_button.accessibility_name = "关闭赛道选择"
 	close_button.custom_minimum_size = Vector2(44,44)
 	close_button.add_theme_font_size_override("font_size",32)
-	close_button.pressed.connect(_close)
+	close_button.pressed.connect(close)
 	card.add_child(close_button)
 	GarageStyle.skin_button(close_button,"circle")
 	scroll = ScrollContainer.new()
@@ -70,6 +65,7 @@ func _ready() -> void:
 
 func _add_map_card(index: int) -> void:
 	var button := Button.new()
+	button.accessibility_name = Content.maps[index].display_name
 	button.toggle_mode = true
 	button.button_pressed = index == selected_index
 	button.custom_minimum_size = Vector2(44,44)
@@ -94,8 +90,9 @@ func _add_map_card(index: int) -> void:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(title)
 	names.append(title)
-	var description := UIStyle.label(_description(index),17)
+	var description := UIStyle.label(Content.maps[index].description,17)
 	description.add_theme_color_override("font_color",Color("4b6978"))
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(description)
 	descriptions.append(description)
@@ -111,12 +108,6 @@ func _add_map_card(index: int) -> void:
 	mark.visible = index == selected_index
 	button.add_child(mark)
 	selection_marks.append(mark)
-
-func _description(index: int) -> String:
-	match Content.maps[index].id:
-		"cloud_carnival": return "云海长桥 · 起伏连弯"
-		"aurora_run": return "进阶挑战 · 连续弯与山地起伏"
-	return "一起发现新的风景"
 
 func relayout() -> void:
 	if not is_instance_valid(card): return
@@ -147,12 +138,12 @@ func relayout() -> void:
 		button.position = Vector2(4+(index%columns)*(width+gap),4+floori(float(index)/columns)*(height+gap))
 		button.size = Vector2(width,height)
 		previews[index].position = Vector2(8,8)
-		previews[index].size = Vector2(width-16,height-82)
-		names[index].position = Vector2(16,height-66)
+		previews[index].size = Vector2(width-16,height-104)
+		names[index].position = Vector2(16,height-89)
 		names[index].size = Vector2(width-32,30)
 		names[index].add_theme_font_size_override("font_size",22 if compact else 26)
-		descriptions[index].position = Vector2(16,height-35)
-		descriptions[index].size = Vector2(width-32,24)
+		descriptions[index].position = Vector2(16,height-58)
+		descriptions[index].size = Vector2(width-32,52)
 		descriptions[index].add_theme_font_size_override("font_size",15 if compact else 18)
 		selection_marks[index].position = Vector2(width-104,16)
 		selection_marks[index].size = Vector2(88,30)
@@ -180,7 +171,7 @@ func _select(index: int) -> void:
 	map_selected.emit(index)
 	closed.emit()
 
-func _close() -> void:
+func close() -> void:
 	if _closing: return
 	_closing = true
 	closed.emit()
@@ -188,13 +179,4 @@ func _close() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or (InputMap.has_action("pause_race") and event.is_action_pressed("pause_race")):
 		get_viewport().set_input_as_handled()
-		_close()
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(card):
-		_close()
-
-func _exit_tree() -> void:
-	if _owns_back_setting:
-		get_tree().quit_on_go_back = _previous_quit_on_go_back
-		_owns_back_setting = false
+		close()

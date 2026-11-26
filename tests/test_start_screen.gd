@@ -58,6 +58,11 @@ func run() -> void:
 	check(entry.screen is StartScreen and entry.app == null, "Project opens the start screen before constructing the garage")
 	check(not DriveInput.enabled and GameAudio.current_music == "garage", "Title uses menu music and no driving input")
 	check(entry.screen.artwork != null, "Panoramic art is present")
+	check(not get_tree().quit_on_go_back, "Android Back belongs to the game from the first frame")
+	get_window().go_back_requested.emit()
+	check(is_instance_valid(entry.exit_dialog) and entry.exit_dialog.visible, "Title Back asks before quitting")
+	get_window().go_back_requested.emit()
+	check(not entry.exit_dialog.visible and entry.app == null, "Second Back cancels exit")
 	var screen: StartScreen = entry.screen
 	for dimensions: Vector2i in [Vector2i(1280,720),Vector2i(1280,960),Vector2i(1600,1200),Vector2i(1600,720),Vector2i(844,390),Vector2i(667,375),Vector2i(390,844)]:
 		get_window().size = dimensions
@@ -102,10 +107,25 @@ func run() -> void:
 	check(SaveStore.data.records.get("title-preserves-record") == 93.25, "Entry preserves existing records")
 	if capture:
 		await snapshot("entered-garage.png")
+	entry.app.settings_button.pressed.emit()
+	get_window().go_back_requested.emit()
+	check(not entry.app.settings_overlay.visible and entry.app.garage_preview.is_processing(), "Back closes settings and restores preview")
+	entry.app._show_vehicle_attributes()
+	get_window().go_back_requested.emit()
+	check(entry.app.attribute_dialog == null and entry.app.menu != null, "Back closes attributes only")
 	await entry.app.start_race()
 	check(entry.app.session != null, "Garage can launch the normal race")
+	get_window().go_back_requested.emit()
+	check(get_tree().paused and entry.app.session != null, "System Back pauses the race")
+	get_window().go_back_requested.emit()
+	check(entry.app.resume_wait > 0 and entry.app.session != null, "Paused Back resumes with countdown")
+	get_window().go_back_requested.emit()
+	check(get_tree().paused and entry.app.resume_wait == 0, "Back during resume returns to pause")
 	await entry.app.show_menu()
 	check(entry.screen == null and entry.app.menu != null, "Returning from a race goes directly to garage")
+	get_window().go_back_requested.emit()
+	await frames()
+	check(is_instance_valid(entry.screen) and entry.app == null, "Garage Back returns to title")
 	entry.queue_free()
 	await frames()
 	# Desktop keyboard entry follows the same route as touch/mouse.

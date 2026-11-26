@@ -6,7 +6,12 @@ var data: Dictionary = defaults()
 var last_error: Error = OK
 
 static func defaults() -> Dictionary:
-	return {"version": 1, "settings": {"quality": "high", "control_scale": 1.0, "sfx_volume": 0.7, "music_volume": 0.5, "audio_muted": false, "assist": true, "tutorial_status": "new"}, "records": {}}
+	return {
+		"version": 1,
+		"settings": {"quality": "high", "control_scale": 1.0, "sfx_volume": 0.7, "music_volume": 0.5, "audio_muted": false, "assist": true, "tutorial_status": "new"},
+		"garage": {"map_id": "cloud_carnival", "vehicle_id": "comet", "mode": "friendly"},
+		"records": {},
+	}
 
 static func sanitize(raw: Variant) -> Dictionary:
 	var clean := defaults()
@@ -31,6 +36,13 @@ static func sanitize(raw: Variant) -> Dictionary:
 			clean.settings.assist = settings.assist
 		if settings.get("tutorial_status") in ["new", "skipped", "completed"]:
 			clean.settings.tutorial_status = settings.tutorial_status
+	var garage: Variant = raw.get("garage")
+	if garage is Dictionary:
+		for field in ["map_id", "vehicle_id"]:
+			if garage.get(field) is String and not garage[field].is_empty():
+				clean.garage[field] = garage[field]
+		if garage.get("mode") in ["friendly", "practice"]:
+			clean.garage.mode = garage.mode
 	var records: Variant = raw.get("records", {})
 	if records is Dictionary:
 		for key in records:

@@ -154,6 +154,7 @@ func _ready() -> void:
 	tutorial_label.add_theme_stylebox_override("normal",hint_style)
 	skip_button = UIStyle.button("跳过教学",func(): session.skip_tutorial())
 	skip_button.custom_minimum_size = Vector2.ZERO
+	skip_button.gui_input.connect(_on_skip_touch)
 	add_child(skip_button)
 	minimap = RouteMinimap.new()
 	minimap.session = session
@@ -169,6 +170,14 @@ func _ready() -> void:
 	feedback.visible = false
 	resized.connect(relayout)
 	relayout()
+
+# Buttons normally activate through the emulated primary mouse. Godot also
+# routes each raw touch release to the Control where that finger pressed.
+func _on_skip_touch(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and not event.pressed:
+		if not event.canceled and Rect2(Vector2.ZERO, skip_button.size).has_point(event.position):
+			session.skip_tutorial()
+			skip_button.accept_event()
 
 func place(node: Control, rect: Rect2, font_size: float = 0) -> void:
 	if font_size > 0: node.add_theme_font_size_override("font_size",maxi(12,roundi(font_size)))
@@ -193,6 +202,13 @@ func relayout() -> void:
 		place(pad_labels[action],Rect2(Vector2(s*.1,s*.2),Vector2(s*.8,s*.6)),s*.28)
 	place(pause_button,layout.pause)
 	place(rescue_button,layout.rescue)
+	var rank_width := 212.0 * u if session.friendly else 0.0
+	if not session.friendly:
+		var compact_info: Rect2 = layout.info
+		compact_info.size.x -= 212.0 * u
+		layout.info = compact_info
+	for control in [medal, rank, rank_total, divider]:
+		control.visible = session.friendly
 	place(info,layout.info)
 	var ih: float = info.size.y
 	place(medal,Rect2(Vector2(17*u,(ih-64*u)*.5-2),Vector2.ONE*64*u))
@@ -201,10 +217,10 @@ func relayout() -> void:
 	place(rank_total,Rect2(Vector2(157*u,6),Vector2(42*u,ih-16)),25*u)
 	place(divider,Rect2(Vector2(210*u,14*u),Vector2(maxf(1,2*u),ih-28*u)))
 	var row_height := (ih-16*u)*.5
-	place(lap_icon,Rect2(Vector2(230*u,8*u+(row_height-24*u)*.5),Vector2.ONE*24*u))
-	place(clock_icon,Rect2(Vector2(230*u,8*u+row_height+(row_height-24*u)*.5),Vector2.ONE*24*u))
-	place(lap,Rect2(Vector2(266*u,6*u),Vector2(160*u,row_height)),24*u)
-	place(timer,Rect2(Vector2(266*u,6*u+row_height),Vector2(160*u,row_height)),25*u)
+	place(lap_icon,Rect2(Vector2(rank_width + 18*u,8*u+(row_height-24*u)*.5),Vector2.ONE*24*u))
+	place(clock_icon,Rect2(Vector2(rank_width + 18*u,8*u+row_height+(row_height-24*u)*.5),Vector2.ONE*24*u))
+	place(lap,Rect2(Vector2(rank_width + 54*u,6*u),Vector2(160*u,row_height)),24*u)
+	place(timer,Rect2(Vector2(rank_width + 54*u,6*u+row_height),Vector2(160*u,row_height)),25*u)
 	place(sector_skin,layout.sector)
 	var sh: float = sector_skin.size.y
 	place(pin_icon,Rect2(Vector2(15*u,(sh-22*u)*.5-2),Vector2(20,22)*u))
@@ -276,8 +292,9 @@ func _update_partner_tags() -> void:
 func _process(_delta: float) -> void:
 	if session == null or not is_instance_valid(session): return
 	if last_view_size != get_viewport_rect().size: relayout()
-	rank.text = str(session.placement()) if session.friendly else "∞"
-	rank_total.text = "/ %d" % (session.opponents.size() + 1) if session.friendly else ""
+	if session.friendly:
+		rank.text = str(session.placement())
+		rank_total.text = "/ %d" % (session.opponents.size() + 1)
 	lap.text = "第 %d / %d 圈" % [session.progress.current_lap(),session.map.laps]
 	timer.text = "%02d:%04.1f" % [int(session.elapsed)/60,fmod(session.elapsed,60)]
 	sector_skin.visible = session.track.has_method("sector_name")

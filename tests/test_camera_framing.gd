@@ -59,7 +59,14 @@ func run() -> void:
 		check((race.camera.global_position-race.car.global_position-start).length()<.002,config.id+" moving camera does not creep inward over 20 seconds")
 		race.queue_free()
 		for i in 3: await get_tree().process_frame
-	FileAccess.open("res://docs/previews/driving-camera/framing-metrics-high.json",FileAccess.WRITE).store_string(JSON.stringify({"quality":"high","resolution":[1280,720],"source":"Full actual physics lap per car. Visible mesh AABB corners projected every 15 ticks; conservative bounds, not pixel silhouettes.","rows":rows},"\t"))
+	var output := "res://docs/previews/driving-camera/framing-metrics-high.json"
+	var error := DirAccess.make_dir_recursive_absolute(output.get_base_dir())
+	var file := FileAccess.open(output, FileAccess.WRITE) if error == OK else null
+	if file == null:
+		check(false, "Cannot write camera metrics to " + output)
+	else:
+		file.store_string(JSON.stringify({"quality":"high","resolution":[1280,720],"source":"Full actual physics lap per car. Visible mesh AABB corners projected every 15 ticks; conservative bounds, not pixel silhouettes.","rows":rows},"\t"))
+		file.close()
 	print("CAMERA METRICS ",JSON.stringify(rows))
 	print("CAMERA FRAMING: %d checks, %d failures"%[checks,failures])
 	OS.delay_msec(100)

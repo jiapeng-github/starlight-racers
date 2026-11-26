@@ -1,5 +1,6 @@
 extends Node
 
+signal title_requested
 signal transition_finished
 signal transition_frame
 var shutting_down := false
@@ -75,6 +76,16 @@ func _ready() -> void:
 	profiling = OS.is_debug_build() and "--profile" in OS.get_cmdline_user_args()
 	quality_id = SaveStore.data.settings.quality
 	control_scale = SaveStore.data.settings.control_scale
+	var garage: Dictionary = SaveStore.data.garage
+	for i in Content.maps.size():
+		if Content.maps[i].id == garage.map_id:
+			selected_map = i
+			break
+	for i in Content.vehicles.size():
+		if Content.vehicles[i].id == garage.vehicle_id:
+			selected_vehicle = i
+			break
+	friendly = garage.mode == "friendly"
 	layer = CanvasLayer.new()
 	add_child(layer)
 	ui = Control.new()
@@ -83,6 +94,7 @@ func _ready() -> void:
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.theme = UIStyle.theme()
 	get_viewport().size_changed.connect(_relayout)
+	get_window().go_back_requested.connect(_go_back)
 	show_menu()
 
 func _clear_ui() -> void:
@@ -235,6 +247,7 @@ func _build_menu() -> void:
 		garage_preview.cancel_drag()
 		garage_preview.set_process(false)
 		settings_overlay.show())
+	settings_button.accessibility_name = "驾驶设置"
 	settings_button.icon = load("res://assets/ui/icons/settings.svg")
 	sound_button = UIStyle.button("", _toggle_garage_sound)
 	sound_button.icon = load("res://assets/ui/icons/sound.svg")
@@ -309,16 +322,16 @@ func _build_garage_settings() -> void:
 		profile_choice.button_pressed = profiling
 		column.add_child(profile_choice)
 	if not Content.errors.is_empty(): column.add_child(UIStyle.label("；".join(Content.errors), 18))
-	column.add_child(UIStyle.button("完成", func():
-		SaveStore.data.settings.sfx_volume = sound_slider.value
-		quality_id = "high"
-		control_scale = control_slider.value
-		SaveStore.data.settings.quality = quality_id
-		SaveStore.data.settings.control_scale = control_scale
-		SaveStore.flush()
-		settings_overlay.hide()
-		garage_preview.set_process(true)))
+	column.add_child(UIStyle.button("完成", _close_settings))
 	settings_overlay.hide()
+
+func _close_settings() -> void:
+	SaveStore.data.settings.sfx_volume = sound_slider.value
+	control_scale = control_slider.value
+	SaveStore.data.settings.control_scale = control_scale
+	SaveStore.flush()
+	settings_overlay.hide()
+	garage_preview.set_process(true)
 
 func _toggle_garage_sound() -> void:
 	GameAudio.set_muted(not bool(SaveStore.data.settings.audio_muted))
@@ -327,10 +340,15 @@ func _toggle_garage_sound() -> void:
 
 func _update_sound_button() -> void:
 	if is_instance_valid(sound_button):
+		sound_button.accessibility_name = "开启声音" if SaveStore.data.settings.audio_muted else "静音"
 		sound_button.text = ""
 		sound_button.icon = load("res://assets/ui/icons/sound-off.svg" if SaveStore.data.settings.audio_muted else "res://assets/ui/icons/sound.svg")
 
 func _select_mode(index: int) -> void:
+	if friendly != (index == 0):
+		friendly = index == 0
+		SaveStore.data.garage.mode = "friendly" if friendly else "practice"
+		SaveStore.flush()
 	mode_choice.select(index)
 	for i in 2:
 		mode_buttons.get_child(i).set_pressed_no_signal(i == index)
@@ -338,6 +356,10 @@ func _select_mode(index: int) -> void:
 	mode_caption.text = "和五位伙伴一起竞速" if index == 0 else "按自己的节奏练习"
 
 func _update_map_thumbnail(index: int) -> void:
+	if selected_map != index:
+		selected_map = index
+		SaveStore.data.garage.map_id = Content.maps[index].id
+		SaveStore.flush()
 	var path := "res://assets/ui/garage/map-%d.png" % index
 	if index == 0: path = "res://assets/garage_v3/cloud-map-preview.png"
 	if ResourceLoader.exists(path): map_thumbnail.texture = load(path)
@@ -361,7 +383,6 @@ func _show_map_picker() -> void:
 	map_dialog.selected_index = map_choice.selected
 	map_dialog.safe_override = layout_safe_override
 	map_dialog.map_selected.connect(func(index: int):
-		selected_map = index
 		map_choice.select(index)
 		_update_map_thumbnail(index))
 	map_dialog.closed.connect(func():
@@ -419,6 +440,7 @@ func _build_garage() -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size", 21)
 		button.text = ""
+		button.accessibility_name = Content.vehicles[i].display_name
 		var picture := TextureRect.new()
 		picture.name = "Thumbnail"
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -447,12 +469,18 @@ func _build_garage() -> void:
 	menu.add_child(garage_controls)
 	for item in [["左转", func(): garage_preview.rotate_by(-PI / 4)], ["右转", func(): garage_preview.rotate_by(PI / 4)], ["复位", func(): garage_preview.reset_view()]]:
 		var button := UIStyle.button(item[0], item[1])
+		button.accessibility_name = item[0]
 		button.custom_minimum_size = Vector2(0, 48)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size", 18)
 		garage_controls.add_child(button)
 		GarageStyle.skin_button(button,"circle")
-	var spin := UIStyle.button("自动展示", func(): garage_preview.automatic = not garage_preview.automatic)
+	var spin := Button.new()
+	spin.accessibility_name = "自动展示"
+	spin.icon = GarageStyle.icon("auto")
+	spin.toggled.connect(func(playing: bool):
+		garage_preview.automatic = playing
+		spin.icon = preload("res://assets/ui/icons/pause.svg") if playing else GarageStyle.icon("auto"))
 	spin.toggle_mode = true
 	spin.button_pressed = false
 	spin.custom_minimum_size = Vector2(0, 48)
@@ -503,7 +531,10 @@ func _layout_vehicle_card(button: Button) -> void:
 
 func _select_garage_vehicle(index: int) -> void:
 	if index < 0 or index >= Content.vehicles.size(): return
-	selected_vehicle = index
+	if selected_vehicle != index:
+		selected_vehicle = index
+		SaveStore.data.garage.vehicle_id = Content.vehicles[index].id
+		SaveStore.flush()
 	vehicle_choice.select(index)
 	var config: VehicleDefinition = Content.vehicles[index]
 	garage_preview.select_vehicle(config)
@@ -681,6 +712,12 @@ func pause_race() -> void:
 	var column := _show_overlay("已暂停", "准备好后再继续，计时已停止。")
 	column.add_child(UIStyle.button("继续驾驶", _begin_resume))
 	var mute := CheckButton.new()
+	mute.custom_minimum_size.y = 64
+	mute.flat = false
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var active: bool = state in ["pressed", "hover_pressed"]
+		mute.add_theme_stylebox_override(state, UIStyle.panel(Color("147f9d") if active else Color("223f58")))
+	mute.add_theme_stylebox_override("focus", UIStyle.panel(Color.TRANSPARENT, Color("7de2f2")))
 	mute.text = "静音"
 	mute.button_pressed = SaveStore.data.settings.audio_muted
 	mute.toggled.connect(func(muted: bool):
@@ -699,7 +736,9 @@ func _begin_resume() -> void:
 		return
 	resume_wait = 3.0
 	resume_audio_tick = 0
-	_show_overlay("准备继续", "3")
+	var column := _show_overlay("准备继续", "3")
+	var digit := column.get_node("Detail") as Label
+	digit.add_theme_font_size_override("font_size", hud.message.get_theme_font_size("font_size"))
 	DriveInput.clear()
 
 func _show_overlay(title: String, detail: String) -> VBoxContainer:
@@ -773,29 +812,46 @@ func _process(delta: float) -> void:
 			DriveInput.clear()
 			get_tree().paused = false
 
-func _unhandled_input(event: InputEvent) -> void:
+func _go_back() -> void:
+	if is_queued_for_deletion(): return
 	if is_loading:
-		if event.is_action_pressed("pause_race"): show_menu()
-		return
-	if menu and is_instance_valid(settings_overlay) and settings_overlay.visible and event.is_action_pressed("pause_race"):
-		settings_overlay.hide()
-		get_viewport().set_input_as_handled()
-		return
+		if loading_screen.back.visible and not loading_cancelled: show_menu()
+	elif is_instance_valid(map_dialog):
+		map_dialog.close()
+	elif is_instance_valid(attribute_dialog):
+		attribute_dialog.closed.emit()
+	elif is_instance_valid(settings_overlay) and settings_overlay.visible:
+		_close_settings()
+	elif is_instance_valid(menu):
+		title_requested.emit()
+	elif is_instance_valid(session):
+		if session.phase == RaceSession.Phase.FINISHED:
+			show_menu()
+		elif resume_wait > 0:
+			resume_wait = 0
+			get_tree().paused = false
+			pause_race()
+		elif get_tree().paused:
+			_begin_resume()
+		else:
+			pause_race()
+
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_race"):
-		pause_race()
-	if event.is_action_pressed("rescue") and is_instance_valid(session) and not get_tree().paused:
+		get_viewport().set_input_as_handled()
+		_go_back()
+	elif event.is_action_pressed("rescue") and is_instance_valid(session) and not get_tree().paused:
 		_manual_rescue()
 
 func _notification(what: int) -> void:
+	if what not in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]: return
 	if is_loading:
-		if what == NOTIFICATION_WM_GO_BACK_REQUEST: show_menu()
-		elif what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT]: loading_backgrounded = true
+		loading_backgrounded = true
 		return
-	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if resume_wait > 0:
-			resume_wait = 0
-			get_tree().paused = false
-		pause_race()
+	if resume_wait > 0:
+		resume_wait = 0
+		get_tree().paused = false
+	pause_race()
 
 func _relayout() -> void:
 	if is_instance_valid(map_dialog):

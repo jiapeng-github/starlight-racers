@@ -112,8 +112,8 @@ func check_map_picker(app: Node, safe: Rect2, context: String, dimensions: Vecto
 		var dialog: Control = app.map_dialog
 		var close_count := [0]
 		dialog.closed.connect(func(): close_count[0] += 1)
-		dialog.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
-		dialog.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+		get_window().go_back_requested.emit()
+		get_window().go_back_requested.emit()
 		await settle()
 		check(close_count[0] == 1 and not is_instance_valid(app.map_dialog),context+" handles repeated Android Back with one modal close")
 		check(app.map_choice.selected == selected_before and get_tree().quit_on_go_back == previous_back_behavior,context+" Android Back preserves selection and restores exit behavior")

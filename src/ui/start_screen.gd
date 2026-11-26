@@ -54,6 +54,8 @@ func _ready() -> void:
 	_sync_sound()
 	hint = _text("", Color("f4f4e6"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_color_override("font_outline_color", Color("103451"))
+	hint.add_theme_constant_override("outline_size", 5)
 	resized.connect(relayout)
 	relayout()
 
@@ -143,6 +145,7 @@ func _toggle_sound() -> void:
 	_sync_sound()
 
 func _sync_sound() -> void:
+	sound_button.accessibility_name = "开启声音" if SaveStore.data.settings.audio_muted else "静音"
 	sound_button.icon = load("res://assets/ui/icons/sound-off.svg" if SaveStore.data.settings.audio_muted else "res://assets/ui/icons/sound.svg")
 
 func _unhandled_key_input(event: InputEvent) -> void:

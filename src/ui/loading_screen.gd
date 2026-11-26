@@ -10,11 +10,8 @@ var back: Button
 var card: PanelContainer
 var star: TextureRect
 var clock := 0.0
-var previous_back_behavior := true
 
 func _ready() -> void:
-	previous_back_behavior = get_tree().quit_on_go_back
-	get_tree().quit_on_go_back = false
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var backdrop := ColorRect.new()
@@ -80,6 +77,3 @@ func update_stage(value: float, message: String) -> void:
 func _process(delta: float) -> void:
 	clock += delta
 	star.modulate.a = .85 + .15 * sin(clock * 3.0)
-
-func _exit_tree() -> void:
-	get_tree().quit_on_go_back = previous_back_behavior

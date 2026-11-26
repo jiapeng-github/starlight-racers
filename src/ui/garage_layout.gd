@@ -89,7 +89,8 @@ static func apply(app: Node, safe: Rect2, view: Vector2) -> void:
 		button.visible = i in [2,3] or (compact and i == 4)
 		button.custom_minimum_size = Vector2(44,44)
 		button.text = "属性  ›" if i == 4 else ""
-		button.icon = GarageStyle.icon("reset" if i == 2 else ("auto" if i == 3 else "attributes")) if i >= 2 else null
+		if i == 2: button.icon = GarageStyle.icon("reset")
+		if i == 4: button.icon = GarageStyle.icon("attributes")
 		button.expand_icon = true
 		button.add_theme_constant_override("icon_max_width",22 if compact else roundi(28*scale))
 		button.add_theme_constant_override("h_separation",6)
