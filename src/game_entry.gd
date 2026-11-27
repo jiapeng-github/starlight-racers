@@ -8,6 +8,9 @@ var app: Node
 var exit_dialog: ConfirmationDialog
 var entering := false
 var reveal_frames := 0
+var loading_screen: LoadingScreen
+var workshop_resources: ResourceWarmup
+var loading_cancelled := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -29,7 +32,10 @@ func _show_title() -> void:
 	set_process(false)
 
 func _title_back() -> void:
-	if not is_instance_valid(screen) or entering: return
+	if not is_instance_valid(screen): return
+	if entering:
+		_cancel_entry()
+		return
 	if not is_instance_valid(exit_dialog):
 		exit_dialog = ConfirmationDialog.new()
 		exit_dialog.title = "退出游戏"
@@ -66,28 +72,90 @@ func _return_to_title() -> void:
 func _enter_garage() -> void:
 	if entering or (is_instance_valid(exit_dialog) and exit_dialog.visible): return
 	entering = true
-	# Let the button's pressed state render before creating the 3D garage.
+	loading_cancelled = false
+	screen.set_entry_status(true)
+	loading_screen = LoadingScreen.new()
+	screen.add_child(loading_screen)
+	loading_screen.title.text = "车库准备中"
+	loading_screen.destination.text = "星途车库"
+	loading_screen.back.text = "返回开始页"
+	loading_screen.return_requested.connect(_cancel_entry)
+	loading_screen.update_stage(0, "正在读取车库资源…")
+	# Present the loading controls before kicking off the worker.
 	reveal_frames = 2
 	set_process(true)
+
+func _cancel_entry() -> void:
+	if not is_instance_valid(loading_screen) or loading_screen.back.disabled: return
+	loading_cancelled = true
+	loading_screen.back.disabled = true
+	loading_screen.detail.text = "正在返回开始页…"
+	if workshop_resources:
+		workshop_resources.cancel()
+
+func _reset_entry(message: String) -> void:
+	workshop_resources = null
+	loading_screen.hide()
+	loading_screen.queue_free()
+	loading_screen = null
+	entering = false
+	screen.set_entry_status(false, message)
+	set_process(false)
 
 func _process(_delta: float) -> void:
 	if not entering: return
 	reveal_frames -= 1
 	if reveal_frames > 0: return
 	if not is_instance_valid(app):
-		app = APP.instantiate()
-		app.title_requested.connect(_return_to_title)
-		add_child(app)
-		reveal_frames = 3
+		_prepare_workshop()
 		return
 	set_process(false)
 	var fade := create_tween()
 	fade.tween_property(screen, "modulate:a", 0.0, 0.28).set_trans(Tween.TRANS_SINE)
 	fade.tween_callback(_finish_entry)
 
+func _prepare_workshop() -> void:
+	if workshop_resources == null:
+		if loading_cancelled:
+			_reset_entry("")
+			return
+		var vehicle := Content.vehicle_by_id(SaveStore.data.garage.vehicle_id)
+		if vehicle == null and not Content.vehicles.is_empty():
+			vehicle = Content.vehicles[0]
+		workshop_resources = ResourceWarmup.new()
+		workshop_resources.begin(WorkshopPreview.entry_resources(vehicle))
+		return
+	if not workshop_resources.finished():
+		workshop_resources.poll()
+		if not workshop_resources.finished():
+			if not loading_cancelled:
+				loading_screen.update_stage(100 * workshop_resources.fraction(), "正在读取车库资源…")
+			return
+	if loading_cancelled or workshop_resources.error != OK:
+		_reset_entry("" if loading_cancelled else "车库加载失败，请重试")
+		return
+	if not loading_screen.back.disabled:
+		loading_screen.back.disabled = true
+		loading_screen.progress.indeterminate = true
+		loading_screen.detail.text = "正在布置车库…"
+		reveal_frames = 2
+		return
+	# Resource references stay alive until the garage has attached its own.
+	app = APP.instantiate()
+	app.title_requested.connect(_return_to_title)
+	add_child(app)
+	workshop_resources = null
+	loading_screen.detail.text = "正在准备展示画面…"
+	reveal_frames = 3
+
 func _finish_entry() -> void:
 	title_layer.queue_free()
 	title_layer = null
 	screen = null
+	loading_screen = null
 	garage_entered.emit()
+
+func _exit_tree() -> void:
+	if workshop_resources:
+		workshop_resources.close()
 

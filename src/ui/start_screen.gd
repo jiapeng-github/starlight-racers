@@ -14,6 +14,7 @@ var sound_button: Button
 var hint: Label
 var safe_override := Rect2()
 var entering := false
+var entry_message := ""
 var drift: Tween
 
 func _ready() -> void:
@@ -129,15 +130,17 @@ func relayout() -> void:
 	hint.add_theme_font_size_override("font_size", maxi(14, int(16 * unit)))
 	hint.position = start_button.position + Vector2(-40 * unit, button_height + 12 * unit)
 	hint.size = Vector2(button_width + 80 * unit, 30 * unit)
-	hint.text = "请横置设备，开启冒险" if portrait else ("车库准备中…" if entering else "")
+	hint.text = "请横置设备，开启冒险" if portrait else entry_message
 	queue_redraw()
 
 func _request_start() -> void:
 	if entering or start_button.disabled: return
-	entering = true
-	start_button.disabled = true
-	hint.text = "车库准备中…"
 	start_requested.emit()
+
+func set_entry_status(active: bool, message: String = "") -> void:
+	entering = active
+	entry_message = message
+	relayout()
 
 func _toggle_sound() -> void:
 	GameAudio.set_muted(not bool(SaveStore.data.settings.audio_muted))

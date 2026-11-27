@@ -188,6 +188,7 @@ func _build_menu() -> void:
 	map_chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	map_card.add_child(map_chevron)
 	map_button = Button.new()
+	map_button.accessibility_name = "选择赛道"
 	map_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal","hover","pressed","hover_pressed","disabled"]:
 		map_button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
@@ -280,10 +281,14 @@ func _build_garage_settings() -> void:
 	column.add_theme_constant_override("separation", 12)
 	scroll.add_child(column)
 	column.add_child(UIStyle.label("驾驶设置", 30))
-	column.add_child(UIStyle.label("高画质 · 60 帧", 20))
+	var quality_note := UIStyle.label("游戏以高画质运行，帧率上限为 60 FPS。", 17)
+	quality_note.add_theme_color_override("font_color", Color("4b6978"))
+	quality_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(quality_note)
 	garage_preview.set_quality("high")
 	column.add_child(UIStyle.label("触控按钮大小", 20))
 	control_slider = HSlider.new()
+	control_slider.accessibility_name = "触控按钮大小"
 	control_slider.min_value = 0.85
 	control_slider.max_value = 1.3
 	control_slider.step = 0.05
@@ -292,6 +297,7 @@ func _build_garage_settings() -> void:
 	column.add_child(control_slider)
 	column.add_child(UIStyle.label("音效音量", 20))
 	sound_slider = HSlider.new()
+	sound_slider.accessibility_name = "音效音量"
 	sound_slider.min_value = 0
 	sound_slider.max_value = 1
 	sound_slider.step = 0.05
@@ -303,6 +309,7 @@ func _build_garage_settings() -> void:
 	column.add_child(sound_slider)
 	column.add_child(UIStyle.label("音乐音量", 20))
 	music_slider = HSlider.new()
+	music_slider.accessibility_name = "音乐音量"
 	music_slider.min_value = 0
 	music_slider.max_value = 1
 	music_slider.step = 0.05
@@ -363,7 +370,11 @@ func _update_map_thumbnail(index: int) -> void:
 	var path := "res://assets/ui/garage/map-%d.png" % index
 	if index == 0: path = "res://assets/garage_v3/cloud-map-preview.png"
 	if ResourceLoader.exists(path): map_thumbnail.texture = load(path)
-	if is_instance_valid(map_caption): map_caption.text = Content.maps[index].display_name
+	var map_name: String = Content.maps[index].display_name
+	if is_instance_valid(map_caption):
+		map_caption.text = map_name
+	if is_instance_valid(map_button):
+		map_button.accessibility_description = "当前赛道是%s" % map_name
 
 func _layout_map_card() -> void:
 	if not is_instance_valid(map_button): return
@@ -399,7 +410,10 @@ func _build_garage() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(backdrop)
-	garage_preview = WorkshopPreview.new()
+	var workshop := WorkshopPreview.new()
+	# The menu selects its restored vehicle after creating the controls.
+	workshop.populate_default_vehicle = false
+	garage_preview = workshop
 	menu.add_child(garage_preview)
 	garage_preview.automatic = false
 	garage_footer = Panel.new()

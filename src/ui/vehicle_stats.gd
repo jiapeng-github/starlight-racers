@@ -38,6 +38,7 @@ func _ready() -> void:
 	for i in 5:
 		var key: String = VehicleDefinition.STAT_KEYS[i]
 		var button := Button.new()
+		button.accessibility_name = VehicleDefinition.STAT_NAMES[i]
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(func(): stat_pressed.emit(key))
 		add_child(button)
@@ -73,6 +74,7 @@ func refresh() -> void:
 		meters[i].level = definition.stat_level(VehicleDefinition.STAT_KEYS[i]) if definition else 1
 		meters[i].queue_redraw()
 		ratings[i].text = "%d/5" % meters[i].level
+		buttons[i].accessibility_description = "%d 分，满分 5 分" % meters[i].level
 		for state in ["normal","hover","pressed","focus"]:
 			var active: bool = selected == VehicleDefinition.STAT_KEYS[i] or state in ["hover","pressed","focus"]
 			var style := GarageStyle.card(Color("e3f6f3") if active else Color("fffdf5"),Color("32b2bd") if active else Color("dfebe5"),12)

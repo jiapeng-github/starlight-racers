@@ -2,9 +2,13 @@ class_name WorkshopPreview
 extends GaragePreview
 ## Production hybrid garage; the P3 scene is a thin review wrapper.
 var review_mode := false
+var populate_default_vehicle := true
 const PLATES := [Vector2i(1600,1200), Vector2i(1600,900), Vector2i(1600,720)]
 const ART := "res://assets/garage_v2/workshop/"
 const CONCEPT_BACKDROP := "res://assets/garage_v3/workshop-background.png"
+const REFLECTION := ART + "workshop-reflection.exr"
+const PLATFORM := ART + "platform-p3.glb"
+const DISPLAY_COMET := "res://assets/garage_v2/comet-p1.glb"
 var background_image: TextureRect
 var environment_settings: Environment
 var platform: Node3D
@@ -17,6 +21,16 @@ var composition_scale := 1.0
 var hero_rect := Rect2()
 var hero_bounds := Rect2()
 var _hero_fit_points := PackedVector3Array()
+
+static func entry_resources(vehicle: VehicleDefinition) -> PackedStringArray:
+	var paths := PackedStringArray([REFLECTION, PLATFORM])
+	if ResourceLoader.exists(CONCEPT_BACKDROP):
+		paths.append(CONCEPT_BACKDROP)
+	if vehicle != null:
+		paths.append(vehicle.visual_scene_path)
+		if vehicle.id == Content.vehicles[0].id:
+			paths.append(DISPLAY_COMET)
+	return paths
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -53,7 +67,7 @@ func _ready() -> void:
 	environment_settings.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	var sky := Sky.new()
 	var panorama := PanoramaSkyMaterial.new()
-	panorama.panorama = load(ART + "workshop-reflection.exr")
+	panorama.panorama = load(REFLECTION)
 	sky.sky_material = panorama
 	environment_settings.sky = sky
 	environment_settings.background_energy_multiplier = 0.55
@@ -61,7 +75,7 @@ func _ready() -> void:
 	_add_light(world, Vector3(4,4,-4), Color(.75,.89,1), 0.30, false)
 	_add_light(world, Vector3(-3,3,-5), Color(1,.96,.88), 0.18, false)
 	key_light = review_lights[0]
-	platform = load(ART + "platform-p3.glb").instantiate()
+	platform = load(PLATFORM).instantiate()
 	world.add_child(platform)
 	_calibrate_materials(platform)
 	_add_platform_fascia(world)
@@ -76,7 +90,8 @@ func _ready() -> void:
 	camera.position = Vector3(5.2,2.9,-8.0)
 	camera.look_at(Vector3(0,.32,0))
 	_fit_camera()
-	select_vehicle(Content.vehicles[0])
+	if populate_default_vehicle:
+		select_vehicle(Content.vehicles[0])
 	if not review_mode: return
 	caption = Label.new()
 	caption.position = Vector2(24,20)
@@ -297,7 +312,7 @@ func select_vehicle(config: VehicleDefinition) -> void:
 	if config.id == Content.vehicles[0].id:
 		car.remove_child(car.visual)
 		car.visual.queue_free()
-		var candidate: Node3D = load("res://assets/garage_v2/comet-p1.glb").instantiate()
+		var candidate: Node3D = load(DISPLAY_COMET).instantiate()
 		candidate.name = "CometP1"
 		car.add_child(candidate)
 		car.visual = candidate
@@ -331,7 +346,7 @@ func _preview_glass(node: Node) -> void:
 			if node.name == "Glazing" and source is StandardMaterial3D and "Tinted glazing" in source.resource_name:
 				var glass := ShaderMaterial.new()
 				glass.shader = load("res://assets/shaders/workshop_glass.gdshader")
-				glass.set_shader_parameter("workshop_environment",load(ART+"workshop-reflection.exr"))
+				glass.set_shader_parameter("workshop_environment",load(REFLECTION))
 				node.set_surface_override_material(i,glass)
 				node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for child in node.get_children(): _preview_glass(child)
@@ -365,7 +380,7 @@ func _calibrate_materials(node: Node) -> void:
 			if original.resource_name == "P2 marble floor":
 				var stone := ShaderMaterial.new()
 				stone.shader = load("res://assets/shaders/workshop_podium.gdshader")
-				stone.set_shader_parameter("workshop_environment",load(ART+"workshop-reflection.exr"))
+				stone.set_shader_parameter("workshop_environment",load(REFLECTION))
 				node.set_surface_override_material(i,stone)
 				continue
 			if "paint UV" in original.resource_name or "Turquoise enamel" in original.resource_name or "Deep cobalt" in original.resource_name or "Rover A orange enamel" in original.resource_name or "Rover A deep teal enamel" in original.resource_name:
@@ -376,7 +391,7 @@ func _calibrate_materials(node: Node) -> void:
 				else:
 					paint.set_shader_parameter("use_texture",false)
 					paint.set_shader_parameter("base_tint",original.albedo_color)
-				paint.set_shader_parameter("workshop_environment",load(ART+"workshop-reflection.exr"))
+				paint.set_shader_parameter("workshop_environment",load(REFLECTION))
 				node.set_surface_override_material(i,paint)
 				continue
 			var material: StandardMaterial3D = original.duplicate()

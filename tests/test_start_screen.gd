@@ -90,6 +90,17 @@ func run() -> void:
 	check(SaveStore.data.settings.audio_muted and AudioServer.is_bus_mute(AudioServer.get_bus_index("GameMix")), "Start screen mute controls the actual audio mix: muted=%s" % SaveStore.data.settings.audio_muted)
 	await click(screen.sound_button)
 	check(not SaveStore.data.settings.audio_muted, "Start screen can unmute")
+	screen.start_button.pressed.emit()
+	check(is_instance_valid(entry.loading_screen) and not entry.loading_screen.back.disabled and entry.app == null, "Garage entry presents loading and cancellation before building the scene")
+	var cancel_deadline := Time.get_ticks_msec() + 15000
+	while entry.workshop_resources == null and Time.get_ticks_msec() < cancel_deadline:
+		await get_tree().process_frame
+	check(entry.workshop_resources != null and entry.app == null, "Garage resources are read before building the scene")
+	get_window().go_back_requested.emit()
+	while entry.entering and Time.get_ticks_msec() < cancel_deadline:
+		await get_tree().process_frame
+	check(not entry.entering and entry.workshop_resources == null and entry.loading_screen == null and entry.app == null, "Cancelling the resource read returns to the title and releases the worker")
+	check(entry.screen == screen and not screen.start_button.disabled, "Start Game can be retried after cancellation")
 	var title_ref: WeakRef = weakref(screen)
 	var old_music := GameAudio.current_music
 	await click(screen.start_button)
