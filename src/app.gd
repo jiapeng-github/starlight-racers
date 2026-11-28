@@ -197,7 +197,9 @@ func _build_menu() -> void:
 	map_focus.shadow_size = 0
 	map_focus.set_border_width_all(3)
 	map_button.add_theme_stylebox_override("focus",map_focus)
-	map_button.pressed.connect(_show_map_picker)
+	# Keep the picker out of the current input batch. An overlapping card can
+	# otherwise receive repeated pointer events before the picker first draws.
+	map_button.pressed.connect(_show_map_picker, CONNECT_DEFERRED)
 	map_card.add_child(map_button)
 	map_card.resized.connect(_layout_map_card)
 	_update_map_thumbnail(selected_map)
@@ -281,7 +283,7 @@ func _build_garage_settings() -> void:
 	column.add_theme_constant_override("separation", 12)
 	scroll.add_child(column)
 	column.add_child(UIStyle.label("驾驶设置", 30))
-	var quality_note := UIStyle.label("游戏以高画质运行，帧率上限为 60 FPS。", 17)
+	var quality_note := UIStyle.label("固定高画质，最高每秒 60 帧", 17)
 	quality_note.add_theme_color_override("font_color", Color("4b6978"))
 	quality_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(quality_note)
@@ -387,7 +389,8 @@ func _layout_map_card() -> void:
 	map_button.size = map_card.size
 
 func _show_map_picker() -> void:
-	if is_instance_valid(map_dialog): return
+	if is_queued_for_deletion() or is_loading or not is_instance_valid(menu) or is_instance_valid(map_dialog):
+		return
 	garage_preview.cancel_drag()
 	garage_preview.set_process(false)
 	map_dialog = GarageMapDialog.new()

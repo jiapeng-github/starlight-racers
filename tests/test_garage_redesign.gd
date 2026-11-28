@@ -37,6 +37,45 @@ func press_escape() -> void:
 		get_viewport().push_input(event,true)
 		await get_tree().process_frame
 
+func check_overlapping_map_tap(app: Node) -> void:
+	get_window().size = Vector2i(1280, 800)
+	await settle()
+	app._relayout()
+	app.map_choice.select(0)
+	app._update_map_thumbnail(0)
+	app._show_map_picker()
+	await settle()
+	var dialog: GarageMapDialog = app.map_dialog
+	var overlap: Rect2 = app.map_button.get_global_rect().intersection(dialog.cards[1].get_global_rect())
+	check(overlap.has_area(), "Tablet fixture overlaps the map entry with the unselected map")
+	dialog.close()
+	await settle()
+	if not overlap.has_area(): return
+
+	# Deliver two activations in one input batch before the new overlay could
+	# be shown. This covers repeated input landing on the same screen point.
+	var point := overlap.get_center()
+	for device in [-1, 0]:
+		var motion := InputEventMouseMotion.new()
+		motion.position = point
+		motion.device = device
+		get_viewport().push_input(motion, true)
+		for pressed in [true, false]:
+			var event := InputEventMouseButton.new()
+			event.device = device
+			event.position = point
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = pressed
+			get_viewport().push_input(event, true)
+	await settle()
+	check(is_instance_valid(app.map_dialog), "Repeated input in the opening batch leaves the map picker open")
+	check(app.map_choice.selected == 0 and SaveStore.data.garage.map_id == Content.maps[0].id,
+		"Opening input does not change or save the highlighted map")
+	if is_instance_valid(app.map_dialog):
+		await click(app.map_dialog.cards[1])
+		await settle()
+		check(app.map_dialog == null and app.map_choice.selected == 1, "A new click after opening selects the map")
+
 func check_map_picker(app: Node, safe: Rect2, context: String, dimensions: Vector2i) -> void:
 	# Exercise the actual overlay at each supported aspect ratio. No native popup
 	# may obscure departure controls or leak touches into the underlying garage.
@@ -186,6 +225,7 @@ func run() -> void:
 	var app: Node = load("res://scenes/app.tscn").instantiate()
 	add_child(app)
 	await settle()
+	await check_overlapping_map_tap(app)
 	for dimensions: Vector2i in SIZES:
 		get_window().size = dimensions
 		var compact := dimensions.y < 620 or dimensions.x < 1000

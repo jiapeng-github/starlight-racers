@@ -97,6 +97,7 @@ func run() -> void:
 	check(app.garage_preview.selected_id == Content.vehicles[1].id, "Return to garage preserves chosen vehicle")
 	check(not DriveInput.enabled, "Garage does not capture driving input")
 	app.map_button.pressed.emit()
+	await frames()
 	app.map_dialog.cards[1].pressed.emit()
 	app.mode_buttons.get_child(1).pressed.emit()
 	app.queue_free()
